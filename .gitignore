@@ -1,0 +1,9 @@
+# Exclude non-portfolio files in workspace
+.dartServer/
+Dart/
+Enterprise_Dependency_and_Impact_Analysis.html
+Enterprise_Dependency_and_Impact_Analysis.pdf
+videos/bg/
+images/kim_avatar.png
+images/kim_avatar_test.png
+UPLOAD_TO_GITHUB.bat
