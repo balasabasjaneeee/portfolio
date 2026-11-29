@@ -414,7 +414,9 @@ function initShowreelChapterPlayer() {
   }
 
   rows.forEach((row) => {
-    row.addEventListener('click', () => {
+    row.addEventListener('click', (e) => {
+      const clickedChip = e.target.closest('.ai-sub-chip');
+
       rows.forEach((r) => {
         r.classList.remove('active');
         const ind = r.querySelector('.seq-play-indicator');
@@ -425,9 +427,21 @@ function initShowreelChapterPlayer() {
       const activeInd = row.querySelector('.seq-play-indicator');
       if (activeInd) activeInd.textContent = 'Playing ●';
 
-      const src = row.getAttribute('data-src') || '';
-      const poster = row.getAttribute('data-poster') || '';
-      const label = row.getAttribute('data-label') || '';
+      let src = row.getAttribute('data-src') || '';
+      let poster = row.getAttribute('data-poster') || '';
+      let label = row.getAttribute('data-label') || '';
+
+      if (row.classList.contains('sequence-row-ai')) {
+        const chips = Array.from(row.querySelectorAll('.ai-sub-chip'));
+        const targetChip = clickedChip || row.querySelector('.ai-sub-chip.active') || chips[0];
+        if (targetChip) {
+          chips.forEach((c) => c.classList.remove('active'));
+          targetChip.classList.add('active');
+          src = targetChip.getAttribute('data-ai-src') || src;
+          poster = targetChip.getAttribute('data-ai-poster') || poster;
+          label = targetChip.getAttribute('data-ai-label') || label;
+        }
+      }
 
       if (chapterTitle && label) chapterTitle.textContent = label;
       if (poster) mainVideo.poster = poster;
@@ -437,6 +451,18 @@ function initShowreelChapterPlayer() {
         mainVideo.play().catch(() => {});
       }
     });
+  });
+
+  // Auto-advance between the 2 AI Highlights clips when one finishes
+  mainVideo.addEventListener('ended', () => {
+    const aiRow = document.querySelector('.sequence-row-ai.active');
+    if (!aiRow) return;
+    const chips = Array.from(aiRow.querySelectorAll('.ai-sub-chip'));
+    const curIdx = chips.findIndex((c) => c.classList.contains('active'));
+    if (curIdx !== -1 && chips.length > 1) {
+      const nextChip = chips[(curIdx + 1) % chips.length];
+      nextChip.click();
+    }
   });
 }
 

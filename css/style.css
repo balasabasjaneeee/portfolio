@@ -552,12 +552,9 @@ body {
   background: #FFFFFF;
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-lg);
-  padding: 1.75rem 2rem;
+  padding: 2.25rem 2.35rem;
   box-shadow: var(--shadow-card);
-  display: grid;
-  grid-template-columns: 185px 1fr;
-  gap: 1.75rem;
-  align-items: center;
+  display: block;
 }
 
 .about-img-wrap {
@@ -802,6 +799,48 @@ body {
 .sequence-row.active .seq-play-indicator {
   color: #FFFFFF;
   font-weight: 700;
+}
+
+.seq-ai-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.seq-ai-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ai-sub-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.24rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.73rem;
+  font-weight: 700;
+  background: #FFFFFF;
+  color: var(--accent-rose);
+  border: 1px solid var(--border-rose);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.ai-sub-chip:hover {
+  background: var(--bg-pill);
+}
+
+.sequence-row.active .ai-sub-chip {
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.sequence-row.active .ai-sub-chip.active {
+  background: #FFFFFF;
+  color: var(--accent-rose);
+  border-color: #FFFFFF;
 }
 
 /* ==========================================================================
