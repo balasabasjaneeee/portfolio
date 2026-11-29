@@ -448,19 +448,30 @@ function initAiTransformShowcases() {
   const aiVideos = document.querySelectorAll('.ai-loop-video');
   const playableCards = document.querySelectorAll('.ai-playable-card');
 
-  aiVideos.forEach((vid) => {
+  // Loop the active middle transformation phase (0.6s -> 4.6s) and stagger start times
+  // so all 3 videos in a row never pause on the identical end bed frame!
+  aiVideos.forEach((vid, idx) => {
     vid.muted = true;
     vid.playsInline = true;
-    // Start slightly into the animation so the 3D wireframe/crystal/timber effect is immediately visible!
+    const startOffset = 0.6 + (idx % 3) * 0.9;
+
     vid.addEventListener(
       'loadedmetadata',
       () => {
-        if (vid.duration > 1.5) {
-          vid.currentTime = 0.9;
+        if (vid.duration > startOffset + 1) {
+          vid.currentTime = startOffset;
         }
       },
       { once: true }
     );
+
+    vid.addEventListener('timeupdate', () => {
+      if (vid.duration > 5.2 && vid.currentTime > 4.6) {
+        vid.currentTime = 0.6;
+        vid.play().catch(() => {});
+      }
+    });
+
     vid.play().catch(() => {});
   });
 

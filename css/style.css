@@ -60,8 +60,8 @@ body {
 }
 
 .container {
-  width: 95%;
-  max-width: 1640px;
+  width: 92%;
+  max-width: 1380px;
   margin: 0 auto;
   padding: 0 1.5rem;
 }
@@ -80,8 +80,8 @@ body {
 }
 
 .header-inner {
-  width: 95%;
-  max-width: 1640px;
+  width: 92%;
+  max-width: 1380px;
   margin: 0 auto;
   padding: 0 1.5rem;
   min-height: 70px;
@@ -173,8 +173,8 @@ body {
 
 .hero-stage {
   position: relative;
-  width: 95%;
-  max-width: 1640px;
+  width: 92%;
+  max-width: 1380px;
   margin: 0 auto;
   padding: 0 1.5rem;
   display: grid;
@@ -604,18 +604,19 @@ body {
   margin-bottom: 2.5rem;
 }
 
+/* 01. SHOWREEL: Video Player Stage on Left is BIGGER than the Side Menu on Right! */
 .showreel-interactive-deck {
   display: grid;
-  grid-template-columns: 440px 1fr;
-  gap: 2.25rem;
-  align-items: stretch;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 2rem;
+  align-items: center;
 }
 
 .showreel-player-card {
   background: #FFFFFF;
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-lg);
-  padding: 1.15rem 1.35rem;
+  padding: 1.35rem 1.75rem;
   box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
@@ -627,7 +628,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.25rem 0.25rem 0.85rem;
+  padding: 0.15rem 0.25rem 0.9rem;
 }
 
 .player-dot-group {
@@ -647,7 +648,7 @@ body {
 
 .player-title-tag {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 600;
   color: var(--accent-rose);
   white-space: nowrap;
@@ -664,12 +665,14 @@ body {
 
 .player-video-stage {
   width: 100%;
-  max-width: 360px;
+  max-width: 390px;
   margin: 0 auto;
   aspect-ratio: 9 / 16;
+  max-height: 540px;
   border-radius: var(--radius-md);
   overflow: hidden;
-  background: #1A1312;
+  background: #14100F;
+  box-shadow: 0 14px 34px rgba(35, 25, 24, 0.14);
 }
 
 .player-video-stage video {
@@ -806,79 +809,80 @@ body {
 }
 
 /* ==========================================================================
-   02. AI VISUAL TRANSFORMATIONS — [1 Start Frame] → [3 Best Animations Side-by-Side]
+   02. AI VISUAL TRANSFORMATIONS — Compact, Balanced & Clean
+   Start Frame on Left is Smaller; 3 Animation Videos on Right are Bigger!
    ========================================================================== */
 .section-ai-transforms {
-  padding: 5.5rem 0;
+  padding: 4.5rem 0;
   background: var(--bg-cream);
   border-bottom: 1px solid var(--border-hairline);
 }
 
 .ai-section-header {
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.85rem;
 }
 
 .ai-rows-stack {
   display: flex;
   flex-direction: column;
-  gap: 2.25rem;
+  gap: 1.5rem;
 }
 
 .ai-row-card {
   background: #FFFFFF;
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-lg);
-  padding: 1.85rem 2rem;
+  padding: 1.35rem 1.65rem;
   box-shadow: var(--shadow-card);
 }
 
 .ai-row-Grid {
   display: grid;
-  grid-template-columns: 1fr 56px 3.15fr;
+  grid-template-columns: 165px 48px 1fr;
   align-items: center;
-  gap: 1.35rem;
+  gap: 1.25rem;
 }
 
 .ai-start-column,
 .ai-three-column {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: 0.65rem;
   min-width: 0;
 }
 
 .ai-col-header {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.55rem;
   flex-wrap: wrap;
 }
 
 .ai-badge-outline {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.64rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   color: var(--text-espresso);
   background: var(--bg-cream);
   border: 1px solid var(--border-hairline);
-  padding: 0.25rem 0.65rem;
+  padding: 0.2rem 0.55rem;
   border-radius: var(--radius-pill);
 }
 
 .ai-badge-rose {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   color: #FFFFFF;
   background: var(--accent-rose);
-  padding: 0.25rem 0.75rem;
+  padding: 0.22rem 0.7rem;
   border-radius: var(--radius-pill);
 }
 
 .ai-col-title {
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: var(--text-mocha);
 }
@@ -886,19 +890,26 @@ body {
 .ai-trio-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.15rem;
+  gap: 1rem;
 }
 
 .ai-media-frame {
   position: relative;
   width: 100%;
   aspect-ratio: 9 / 16;
+  max-height: 340px;
   border-radius: var(--radius-md);
   overflow: hidden;
   background: #1C1413;
   border: 1.5px solid var(--border-hairline);
-  box-shadow: 0 10px 24px rgba(35, 25, 24, 0.07);
+  box-shadow: 0 8px 20px rgba(35, 25, 24, 0.07);
   transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+/* Make the Start Frame noticeably smaller than the 3 Animation Videos! */
+.ai-media-frame.is-start-frame {
+  max-height: 255px;
+  opacity: 0.94;
 }
 
 .ai-playable-card {
@@ -908,7 +919,7 @@ body {
 .ai-playable-card:hover {
   transform: translateY(-4px);
   border-color: var(--accent-rose);
-  box-shadow: 0 16px 32px rgba(181, 86, 104, 0.2);
+  box-shadow: 0 14px 28px rgba(181, 86, 104, 0.2);
 }
 
 .ai-media-frame img,
@@ -921,15 +932,15 @@ body {
 
 .ai-frame-pill {
   position: absolute;
-  bottom: 0.65rem;
-  left: 0.65rem;
-  right: 0.65rem;
-  padding: 0.32rem 0.65rem;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  right: 0.5rem;
+  padding: 0.25rem 0.5rem;
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(6px);
-  border-radius: var(--radius-sm);
+  border-radius: 6px;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.64rem;
   font-weight: 700;
   color: var(--text-espresso);
   text-align: center;
@@ -953,19 +964,19 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  padding-top: 1.75rem;
+  gap: 0.35rem;
+  padding-top: 1.5rem;
 }
 
 .ai-arrow-line {
   width: 1.5px;
-  height: 44px;
+  height: 30px;
   background: var(--border-rose);
 }
 
 .ai-arrow-icon {
-  width: 44px;
-  height: 44px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   background: var(--bg-pill);
   border: 1px solid var(--border-rose);
@@ -973,7 +984,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 6px 16px rgba(181, 86, 104, 0.14);
+  box-shadow: 0 4px 12px rgba(181, 86, 104, 0.14);
 }
 
 /* ==========================================================================
@@ -1028,25 +1039,26 @@ body {
   border-radius: var(--radius-pill);
 }
 
+/* 03. SELECTED PROJECTS: Compact 280px Client List on Left + BIG Dual-Video Stage on Right! */
 .interactive-projects-studio {
   display: grid;
-  grid-template-columns: 370px 1fr;
-  gap: 2rem;
-  align-items: stretch;
+  grid-template-columns: 280px 1fr;
+  gap: 1.65rem;
+  align-items: start;
 }
 
 .client-index-list {
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.55rem;
 }
 
 .client-index-item {
   display: grid;
-  grid-template-columns: 34px 1fr auto;
+  grid-template-columns: 28px 1fr auto;
   align-items: center;
-  gap: 0.85rem;
-  padding: 1rem 1.2rem;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
   background: #FFFFFF;
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
@@ -1059,20 +1071,20 @@ body {
 
 .client-index-item:hover {
   border-color: var(--border-rose);
-  transform: translateX(4px);
+  transform: translateX(3px);
 }
 
 .client-index-item.active {
   background: var(--text-espresso);
   border-color: var(--text-espresso);
   color: #FFFFFF;
-  transform: translateX(6px);
-  box-shadow: 0 14px 30px rgba(35, 25, 24, 0.16);
+  transform: translateX(5px);
+  box-shadow: 0 12px 26px rgba(35, 25, 24, 0.16);
 }
 
 .cli-num {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
   color: var(--accent-rose);
 }
@@ -1084,13 +1096,13 @@ body {
 .cli-text {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: 0.1rem;
   min-width: 0;
 }
 
 .cli-brand-big {
   font-family: var(--font-serif);
-  font-size: 1.3rem;
+  font-size: 1.18rem;
   font-weight: 700;
   color: var(--text-espresso);
   line-height: 1.12;
@@ -1101,10 +1113,10 @@ body {
 }
 
 .cli-tagline-sm {
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 500;
   color: var(--text-mocha);
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
 }
 
 .client-index-item.active .cli-tagline-sm {
@@ -1112,7 +1124,7 @@ body {
 }
 
 .cli-arrow {
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   color: var(--text-taupe);
   transition: transform 0.2s ease;
 }
@@ -1126,12 +1138,27 @@ body {
   background: #FFFFFF;
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-lg);
-  padding: 1.85rem 2rem;
+  padding: 1.65rem 2rem;
   box-shadow: var(--shadow-card);
-  display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: 1.75rem;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.stage-meta-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.stage-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
 .stage-meta-top {
@@ -1139,54 +1166,62 @@ body {
   align-items: center;
   flex-wrap: wrap;
   gap: 0.6rem;
-  margin-bottom: 0.65rem;
 }
 
 .stage-client-pill {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   color: var(--accent-rose);
   background: var(--bg-pill);
-  padding: 0.22rem 0.7rem;
+  padding: 0.2rem 0.65rem;
   border-radius: var(--radius-pill);
 }
 
 .stage-role-pill {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--text-taupe);
+}
+
+.stage-title-inline {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 .stage-brand-big {
   font-family: var(--font-serif);
-  font-size: clamp(1.9rem, 2.8vw, 2.55rem);
+  font-size: clamp(1.85rem, 2.5vw, 2.35rem);
   font-weight: 700;
   color: var(--text-espresso);
   line-height: 1.08;
-  margin-bottom: 0.25rem;
 }
 
 .stage-tagline-sm {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   color: var(--accent-rose);
   text-transform: uppercase;
-  margin-bottom: 0.9rem;
 }
 
 .stage-description {
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   color: var(--text-mocha);
-  line-height: 1.65;
+  line-height: 1.55;
+  max-width: 470px;
 }
 
 .stage-dual-videos {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
+  gap: 1.5rem;
+  max-width: 680px;
+  width: 100%;
+  margin: 0 auto;
 }
 
 .stage-reel-card {
