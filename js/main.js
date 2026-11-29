@@ -511,7 +511,7 @@ function initInteractiveProjectsStudio() {
 
     if (c1) {
       video1.poster = c1.poster;
-      video1.src = encodeURI(c1.previewSrc);
+      video1.src = encodeURI(c1.fullSrc);
       video1.muted = true;
       video1.play().catch(() => {});
       if (cut1Label) cut1Label.textContent = c1.label;
@@ -519,7 +519,7 @@ function initInteractiveProjectsStudio() {
 
     if (c2) {
       video2.poster = c2.poster;
-      video2.src = encodeURI(c2.previewSrc);
+      video2.src = encodeURI(c2.fullSrc);
       video2.muted = true;
       video2.play().catch(() => {});
       if (cut2Label) cut2Label.textContent = c2.label;
