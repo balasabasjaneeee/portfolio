@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=20261130c">
+  <link rel="stylesheet" href="css/style.css?v=20261130d">
 </head>
 <body>
 
@@ -269,8 +269,7 @@
     </section>
 
     <!-- ==========================================================================
-         02. AI VISUAL TRANSFORMATIONS — Start Frame → 3 Best Animations
-         (Matching Sketch in Pic 3 & AI Files in Pic 4)
+         02. AI VISUAL TRANSFORMATIONS — [1 Start Frame] → [3 Best Animations Side-by-Side]
          ========================================================================== -->
     <section class="section-ai-transforms" id="ai-showcase">
       <div class="container">
@@ -293,92 +292,118 @@
           </div>
         </div>
 
-        <!-- Two Transformation Rows (Row 1: Loft Bed Start Frame -> 3 Animations | Row 2: Room Start Frame -> 3 Animations) -->
-        <div class="ai-transforms-grid">
+        <!-- Two Stacked Transformation Rows: Each row has [1 Start Frame] -> [3 Best Animations Side-by-Side] -->
+        <div class="ai-rows-stack">
 
-          <!-- ROW 1: Start Frame (Loft Bed) -> 3 Best Animations -->
-          <article class="ai-transform-card" data-ai-group="bed">
-            <div class="ai-card-header">
-              <span class="ai-set-pill">TRANSFORMATION 01 · LOFT BEDROOM</span>
-              <div class="ai-anim-tabs" role="tablist">
-                <button type="button" class="ai-anim-tab active" data-src="videos/ai/bed_anim_1.mp4" data-label="Animation 01 · Wireframe Sketch">Anim 01</button>
-                <button type="button" class="ai-anim-tab" data-src="videos/ai/bed_anim_2.mp4" data-label="Animation 02 · Crystal Reveal">Anim 02</button>
-                <button type="button" class="ai-anim-tab" data-src="videos/ai/bed_anim_3.mp4" data-label="Animation 03 · Vertical Outpaint">Anim 03</button>
-              </div>
-            </div>
+          <!-- ROW 1: Loft Bedroom Start Frame -> 3 Best Animations -->
+          <article class="ai-row-card">
+            <div class="ai-row-Grid">
 
-            <div class="ai-flow-stage">
-              <!-- Left: Start Frame -->
-              <div class="ai-frame-col">
-                <span class="ai-col-label">Start Frame (Bed)</span>
-                <div class="ai-vertical-box">
-                  <img src="images/ai/start_bed.jpg" alt="Start frame of loft bedroom" class="ai-start-img">
-                  <span class="ai-corner-tag">START FRAME</span>
+              <!-- Left: 1 Start Frame -->
+              <div class="ai-start-column">
+                <div class="ai-col-header">
+                  <span class="ai-badge-outline">START FRAME · 01</span>
+                  <span class="ai-col-title">Loft Bedroom</span>
+                </div>
+                <div class="ai-media-frame is-start-frame">
+                  <img src="images/ai/start_bed.jpg" alt="Start frame of loft bedroom">
+                  <span class="ai-frame-pill">Start Frame</span>
                 </div>
               </div>
 
-              <!-- Middle: Arrow (Matching Sketch) -->
-              <div class="ai-arrow-col" aria-hidden="true">
-                <div class="ai-arrow-circle">
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Center: Arrow Divider -->
+              <div class="ai-arrow-bridge" aria-hidden="true">
+                <div class="ai-arrow-line"></div>
+                <div class="ai-arrow-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="5" y1="12" x2="19" y2="12"></line>
                     <polyline points="12 5 19 12 12 19"></polyline>
                   </svg>
                 </div>
-                <span class="ai-arrow-caption">3 Best<br>Animations</span>
+                <div class="ai-arrow-line"></div>
               </div>
 
-              <!-- Right: 3 Best Animations Player (Auto-cycles 1 -> 2 -> 3) -->
-              <div class="ai-frame-col">
-                <span class="ai-col-label ai-active-anim-label">Animation 01 · Wireframe Sketch</span>
-                <div class="ai-vertical-box ai-video-box">
-                  <video class="ai-cycle-video" muted playsinline autoplay preload="metadata" poster="images/ai/start_bed.jpg" src="videos/ai/bed_anim_1.mp4"></video>
-                  <span class="ai-corner-tag tag-rose">3 BEST ANIMATIONS</span>
+              <!-- Right: 3 Best Animations Side-by-Side -->
+              <div class="ai-three-column">
+                <div class="ai-col-header">
+                  <span class="ai-badge-rose">3 BEST ANIMATIONS</span>
+                  <span class="ai-col-title">AI Room Furnishing Variations · Click any animation to expand</span>
+                </div>
+
+                <div class="ai-trio-grid">
+                  <div class="ai-media-frame ai-playable-card" data-video-src="videos/ai/bed_anim_1.mp4" data-client="AI Visual Editing" data-title="LOFT BEDROOM · ANIMATION 01">
+                    <video class="ai-loop-video" muted loop playsinline autoplay preload="metadata" poster="images/ai/start_bed.jpg" src="videos/ai/bed_anim_1.mp4"></video>
+                    <span class="ai-frame-pill pill-dark">01 · Wireframe Sketch</span>
+                  </div>
+
+                  <div class="ai-media-frame ai-playable-card" data-video-src="videos/ai/bed_anim_2.mp4" data-client="AI Visual Editing" data-title="LOFT BEDROOM · ANIMATION 02">
+                    <video class="ai-loop-video" muted loop playsinline autoplay preload="metadata" poster="images/ai/start_bed.jpg" src="videos/ai/bed_anim_2.mp4"></video>
+                    <span class="ai-frame-pill pill-dark">02 · Crystal Reveal</span>
+                  </div>
+
+                  <div class="ai-media-frame ai-playable-card" data-video-src="videos/ai/bed_anim_3.mp4" data-client="AI Visual Editing" data-title="LOFT BEDROOM · ANIMATION 03">
+                    <video class="ai-loop-video" muted loop playsinline autoplay preload="metadata" poster="images/ai/start_bed.jpg" src="videos/ai/bed_anim_3.mp4"></video>
+                    <span class="ai-frame-pill pill-dark">03 · Vertical Outpaint</span>
+                  </div>
                 </div>
               </div>
+
             </div>
           </article>
 
-          <!-- ROW 2: Start Frame (Room) -> 3 Best Animations -->
-          <article class="ai-transform-card" data-ai-group="room">
-            <div class="ai-card-header">
-              <span class="ai-set-pill">TRANSFORMATION 02 · EN-SUITE ROOM</span>
-              <div class="ai-anim-tabs" role="tablist">
-                <button type="button" class="ai-anim-tab active" data-src="videos/ai/room_anim_1.mp4" data-label="Animation 01 · Wireframe Blueprint">Anim 01</button>
-                <button type="button" class="ai-anim-tab" data-src="videos/ai/room_anim_2.mp4" data-label="Animation 02 · Timber Assembly">Anim 02</button>
-                <button type="button" class="ai-anim-tab" data-src="videos/ai/room_anim_3.mp4" data-label="Animation 03 · Hologram Reveal">Anim 03</button>
-              </div>
-            </div>
+          <!-- ROW 2: Empty Room Start Frame -> 3 Best Animations -->
+          <article class="ai-row-card">
+            <div class="ai-row-Grid">
 
-            <div class="ai-flow-stage">
-              <!-- Left: Start Frame -->
-              <div class="ai-frame-col">
-                <span class="ai-col-label">Start Frame (Room)</span>
-                <div class="ai-vertical-box">
-                  <img src="images/ai/start_room.jpg" alt="Start frame of empty room" class="ai-start-img">
-                  <span class="ai-corner-tag">START FRAME</span>
+              <!-- Left: 1 Start Frame -->
+              <div class="ai-start-column">
+                <div class="ai-col-header">
+                  <span class="ai-badge-outline">START FRAME · 02</span>
+                  <span class="ai-col-title">Empty Room</span>
+                </div>
+                <div class="ai-media-frame is-start-frame">
+                  <img src="images/ai/start_room.jpg" alt="Start frame of empty room">
+                  <span class="ai-frame-pill">Start Frame</span>
                 </div>
               </div>
 
-              <!-- Middle: Arrow (Matching Sketch) -->
-              <div class="ai-arrow-col" aria-hidden="true">
-                <div class="ai-arrow-circle">
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Center: Arrow Divider -->
+              <div class="ai-arrow-bridge" aria-hidden="true">
+                <div class="ai-arrow-line"></div>
+                <div class="ai-arrow-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="5" y1="12" x2="19" y2="12"></line>
                     <polyline points="12 5 19 12 12 19"></polyline>
                   </svg>
                 </div>
-                <span class="ai-arrow-caption">3 Best<br>Animations</span>
+                <div class="ai-arrow-line"></div>
               </div>
 
-              <!-- Right: 3 Best Animations Player (Auto-cycles 1 -> 2 -> 3) -->
-              <div class="ai-frame-col">
-                <span class="ai-col-label ai-active-anim-label">Animation 01 · Wireframe Blueprint</span>
-                <div class="ai-vertical-box ai-video-box">
-                  <video class="ai-cycle-video" muted playsinline autoplay preload="metadata" poster="images/ai/start_room.jpg" src="videos/ai/room_anim_1.mp4"></video>
-                  <span class="ai-corner-tag tag-rose">3 BEST ANIMATIONS</span>
+              <!-- Right: 3 Best Animations Side-by-Side -->
+              <div class="ai-three-column">
+                <div class="ai-col-header">
+                  <span class="ai-badge-rose">3 BEST ANIMATIONS</span>
+                  <span class="ai-col-title">AI Room Transformation Variations · Click any animation to expand</span>
+                </div>
+
+                <div class="ai-trio-grid">
+                  <div class="ai-media-frame ai-playable-card" data-video-src="videos/ai/room_anim_1.mp4" data-client="AI Visual Editing" data-title="EMPTY ROOM · ANIMATION 01">
+                    <video class="ai-loop-video" muted loop playsinline autoplay preload="metadata" poster="images/ai/start_room.jpg" src="videos/ai/room_anim_1.mp4"></video>
+                    <span class="ai-frame-pill pill-dark">01 · Wireframe Blueprint</span>
+                  </div>
+
+                  <div class="ai-media-frame ai-playable-card" data-video-src="videos/ai/room_anim_2.mp4" data-client="AI Visual Editing" data-title="EMPTY ROOM · ANIMATION 02">
+                    <video class="ai-loop-video" muted loop playsinline autoplay preload="metadata" poster="images/ai/start_room.jpg" src="videos/ai/room_anim_2.mp4"></video>
+                    <span class="ai-frame-pill pill-dark">02 · Timber Assembly</span>
+                  </div>
+
+                  <div class="ai-media-frame ai-playable-card" data-video-src="videos/ai/room_anim_3.mp4" data-client="AI Visual Editing" data-title="EMPTY ROOM · ANIMATION 03">
+                    <video class="ai-loop-video" muted loop playsinline autoplay preload="metadata" poster="images/ai/start_room.jpg" src="videos/ai/room_anim_3.mp4"></video>
+                    <span class="ai-frame-pill pill-dark">03 · Hologram Reveal</span>
+                  </div>
                 </div>
               </div>
+
             </div>
           </article>
 
@@ -790,6 +815,6 @@
   <!-- Copy Notification Toast -->
   <div class="toast" id="copy-toast" role="status" aria-live="polite">Copied!</div>
 
-  <script src="js/main.js?v=20261130c"></script>
+  <script src="js/main.js?v=20261130d"></script>
 </body>
 </html>

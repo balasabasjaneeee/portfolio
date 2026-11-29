@@ -442,44 +442,48 @@ function initShowreelChapterPlayer() {
 }
 
 // --------------------------------------------------------------------------
-// 2b. AI Visual Transformations (Start Frame -> 3 Best Animations Auto-Cycler)
+// 2b. AI Visual Transformations ([1 Start Frame] -> [3 Best Animations Side-by-Side])
 // --------------------------------------------------------------------------
 function initAiTransformShowcases() {
-  const cards = document.querySelectorAll('.ai-transform-card');
+  const aiVideos = document.querySelectorAll('.ai-loop-video');
+  const playableCards = document.querySelectorAll('.ai-playable-card');
 
-  cards.forEach((card) => {
-    const tabs = Array.from(card.querySelectorAll('.ai-anim-tab'));
-    const video = card.querySelector('.ai-cycle-video');
-    const activeLabel = card.querySelector('.ai-active-anim-label');
-    if (!tabs.length || !video) return;
+  aiVideos.forEach((vid) => {
+    vid.muted = true;
+    vid.playsInline = true;
+    // Start slightly into the animation so the 3D wireframe/crystal/timber effect is immediately visible!
+    vid.addEventListener(
+      'loadedmetadata',
+      () => {
+        if (vid.duration > 1.5) {
+          vid.currentTime = 0.9;
+        }
+      },
+      { once: true }
+    );
+    vid.play().catch(() => {});
+  });
 
-    let currentIdx = 0;
+  // Clicking any of the 3 animation cards opens it fullscreen in the Lightbox
+  playableCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const src = card.getAttribute('data-video-src') || '';
+      const client = card.getAttribute('data-client') || 'AI Visual Editing';
+      const title = card.getAttribute('data-title') || '';
+      const modal = document.getElementById('video-modal');
+      const modalVideo = document.getElementById('modal-video');
+      const clientLabel = document.getElementById('modal-client');
+      const countLabel = document.getElementById('modal-label');
 
-    const playAnimAt = (idx) => {
-      currentIdx = (idx + tabs.length) % tabs.length;
-      const tab = tabs[currentIdx];
+      if (!modal || !modalVideo || !src) return;
+      if (clientLabel) clientLabel.textContent = client;
+      if (countLabel) countLabel.textContent = title;
 
-      tabs.forEach((t, i) => t.classList.toggle('active', i === currentIdx));
-
-      const src = tab.getAttribute('data-src') || '';
-      const label = tab.getAttribute('data-label') || '';
-
-      if (activeLabel && label) activeLabel.textContent = label;
-      if (src) {
-        video.src = encodeURI(src);
-        video.currentTime = 0;
-        video.muted = true;
-        video.play().catch(() => {});
-      }
-    };
-
-    tabs.forEach((tab, idx) => {
-      tab.addEventListener('click', () => playAnimAt(idx));
-    });
-
-    // Automatically advance 1 -> 2 -> 3 -> 1 so all 3 best animations play continuously
-    video.addEventListener('ended', () => {
-      playAnimAt(currentIdx + 1);
+      modalVideo.src = encodeURI(src);
+      modalVideo.currentTime = 0;
+      modal.classList.add('active');
+      modal.setAttribute('aria-hidden', 'false');
+      modalVideo.play().catch(() => {});
     });
   });
 }
