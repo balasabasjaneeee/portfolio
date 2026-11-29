@@ -60,10 +60,10 @@ body {
 }
 
 .container {
-  width: 100%;
-  max-width: 1260px;
+  width: 95%;
+  max-width: 1640px;
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: 0 1.5rem;
 }
 
 /* ==========================================================================
@@ -80,9 +80,10 @@ body {
 }
 
 .header-inner {
-  max-width: 1380px;
+  width: 95%;
+  max-width: 1640px;
   margin: 0 auto;
-  padding: 0 2.25rem;
+  padding: 0 1.5rem;
   min-height: 70px;
   display: flex;
   align-items: center;
@@ -172,10 +173,10 @@ body {
 
 .hero-stage {
   position: relative;
-  width: 100%;
-  max-width: 1380px;
+  width: 95%;
+  max-width: 1640px;
   margin: 0 auto;
-  padding: 0 2.25rem;
+  padding: 0 1.5rem;
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
   align-items: center;
@@ -605,17 +606,20 @@ body {
 
 .showreel-interactive-deck {
   display: grid;
-  grid-template-columns: 0.92fr 1.08fr;
+  grid-template-columns: 440px 1fr;
   gap: 2.25rem;
-  align-items: start;
+  align-items: stretch;
 }
 
 .showreel-player-card {
   background: #FFFFFF;
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-lg);
-  padding: 1.1rem;
+  padding: 1.15rem 1.35rem;
   box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .player-topbar {
@@ -623,7 +627,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.25rem 0.5rem 0.85rem;
+  padding: 0.25rem 0.25rem 0.85rem;
 }
 
 .player-dot-group {
@@ -660,7 +664,7 @@ body {
 
 .player-video-stage {
   width: 100%;
-  max-width: 300px;
+  max-width: 360px;
   margin: 0 auto;
   aspect-ratio: 9 / 16;
   border-radius: var(--radius-md);
@@ -801,46 +805,178 @@ body {
   font-weight: 700;
 }
 
-.seq-ai-body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
+/* ==========================================================================
+   02. AI VISUAL TRANSFORMATIONS — Start Frame → 3 Best Animations
+   (Matching User Sketch in Pic 3)
+   ========================================================================== */
+.section-ai-transforms {
+  padding: 5.5rem 0;
+  background: var(--bg-cream);
+  border-bottom: 1px solid var(--border-hairline);
 }
 
-.seq-ai-chips {
+.ai-section-header {
+  margin-bottom: 2.75rem;
+}
+
+.ai-transforms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.ai-transform-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 1.65rem 1.85rem;
+  box-shadow: var(--shadow-card);
   display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ai-transform-card:hover {
+  border-color: var(--border-rose);
+  box-shadow: var(--shadow-elevated);
+}
+
+.ai-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.ai-set-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent-rose);
+  letter-spacing: 0.06em;
+}
+
+.ai-anim-tabs {
+  display: inline-flex;
+  align-items: center;
   gap: 0.4rem;
 }
 
-.ai-sub-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.24rem 0.65rem;
+.ai-anim-tab {
+  padding: 0.35rem 0.75rem;
   border-radius: var(--radius-pill);
-  font-size: 0.73rem;
-  font-weight: 700;
-  background: #FFFFFF;
-  color: var(--accent-rose);
   border: 1px solid var(--border-rose);
+  background: var(--bg-pill);
+  color: var(--accent-rose);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.16s ease;
 }
 
-.ai-sub-chip:hover {
-  background: var(--bg-pill);
-}
-
-.sequence-row.active .ai-sub-chip {
-  background: rgba(255, 255, 255, 0.18);
+.ai-anim-tab:hover,
+.ai-anim-tab.active {
+  background: var(--accent-rose);
+  border-color: var(--accent-rose);
   color: #FFFFFF;
-  border-color: rgba(255, 255, 255, 0.45);
 }
 
-.sequence-row.active .ai-sub-chip.active {
-  background: #FFFFFF;
+/* [Start Frame] -> [3 Best Animations] Layout */
+.ai-flow-stage {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.ai-frame-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.ai-col-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-espresso);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ai-vertical-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #1C1413;
+  border: 1.5px solid var(--border-hairline);
+  box-shadow: 0 10px 24px rgba(35, 25, 24, 0.08);
+}
+
+.ai-start-img,
+.ai-cycle-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ai-corner-tag {
+  position: absolute;
+  bottom: 0.65rem;
+  left: 0.65rem;
+  padding: 0.22rem 0.6rem;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--text-espresso);
+  z-index: 2;
+}
+
+.ai-corner-tag.tag-rose {
+  background: var(--accent-rose);
+  color: #FFFFFF;
+}
+
+.ai-arrow-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
   color: var(--accent-rose);
-  border-color: #FFFFFF;
+}
+
+.ai-arrow-circle {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--bg-pill);
+  border: 1px solid var(--border-rose);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-rose);
+}
+
+.ai-arrow-caption {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.25;
+  color: var(--text-mocha);
+  text-transform: uppercase;
 }
 
 /* ==========================================================================
@@ -1748,6 +1884,7 @@ body {
 
   .about-split-layout,
   .showreel-interactive-deck,
+  .ai-transforms-grid,
   .interactive-projects-studio,
   .active-client-stage,
   .phase-content-grid,

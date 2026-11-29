@@ -171,6 +171,7 @@ CLIENT_PROJECTS.forEach((proj, cIdx) => {
 document.addEventListener('DOMContentLoaded', () => {
   initScrollableVideoArc();
   initShowreelChapterPlayer();
+  initAiTransformShowcases();
   initInteractiveProjectsStudio();
   initUnifiedProcessExplorer();
   initVideoLightbox();
@@ -414,9 +415,7 @@ function initShowreelChapterPlayer() {
   }
 
   rows.forEach((row) => {
-    row.addEventListener('click', (e) => {
-      const clickedChip = e.target.closest('.ai-sub-chip');
-
+    row.addEventListener('click', () => {
       rows.forEach((r) => {
         r.classList.remove('active');
         const ind = r.querySelector('.seq-play-indicator');
@@ -427,21 +426,9 @@ function initShowreelChapterPlayer() {
       const activeInd = row.querySelector('.seq-play-indicator');
       if (activeInd) activeInd.textContent = 'Playing ●';
 
-      let src = row.getAttribute('data-src') || '';
-      let poster = row.getAttribute('data-poster') || '';
-      let label = row.getAttribute('data-label') || '';
-
-      if (row.classList.contains('sequence-row-ai')) {
-        const chips = Array.from(row.querySelectorAll('.ai-sub-chip'));
-        const targetChip = clickedChip || row.querySelector('.ai-sub-chip.active') || chips[0];
-        if (targetChip) {
-          chips.forEach((c) => c.classList.remove('active'));
-          targetChip.classList.add('active');
-          src = targetChip.getAttribute('data-ai-src') || src;
-          poster = targetChip.getAttribute('data-ai-poster') || poster;
-          label = targetChip.getAttribute('data-ai-label') || label;
-        }
-      }
+      const src = row.getAttribute('data-src') || '';
+      const poster = row.getAttribute('data-poster') || '';
+      const label = row.getAttribute('data-label') || '';
 
       if (chapterTitle && label) chapterTitle.textContent = label;
       if (poster) mainVideo.poster = poster;
@@ -452,17 +439,48 @@ function initShowreelChapterPlayer() {
       }
     });
   });
+}
 
-  // Auto-advance between the 2 AI Highlights clips when one finishes
-  mainVideo.addEventListener('ended', () => {
-    const aiRow = document.querySelector('.sequence-row-ai.active');
-    if (!aiRow) return;
-    const chips = Array.from(aiRow.querySelectorAll('.ai-sub-chip'));
-    const curIdx = chips.findIndex((c) => c.classList.contains('active'));
-    if (curIdx !== -1 && chips.length > 1) {
-      const nextChip = chips[(curIdx + 1) % chips.length];
-      nextChip.click();
-    }
+// --------------------------------------------------------------------------
+// 2b. AI Visual Transformations (Start Frame -> 3 Best Animations Auto-Cycler)
+// --------------------------------------------------------------------------
+function initAiTransformShowcases() {
+  const cards = document.querySelectorAll('.ai-transform-card');
+
+  cards.forEach((card) => {
+    const tabs = Array.from(card.querySelectorAll('.ai-anim-tab'));
+    const video = card.querySelector('.ai-cycle-video');
+    const activeLabel = card.querySelector('.ai-active-anim-label');
+    if (!tabs.length || !video) return;
+
+    let currentIdx = 0;
+
+    const playAnimAt = (idx) => {
+      currentIdx = (idx + tabs.length) % tabs.length;
+      const tab = tabs[currentIdx];
+
+      tabs.forEach((t, i) => t.classList.toggle('active', i === currentIdx));
+
+      const src = tab.getAttribute('data-src') || '';
+      const label = tab.getAttribute('data-label') || '';
+
+      if (activeLabel && label) activeLabel.textContent = label;
+      if (src) {
+        video.src = encodeURI(src);
+        video.currentTime = 0;
+        video.muted = true;
+        video.play().catch(() => {});
+      }
+    };
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => playAnimAt(idx));
+    });
+
+    // Automatically advance 1 -> 2 -> 3 -> 1 so all 3 best animations play continuously
+    video.addEventListener('ended', () => {
+      playAnimAt(currentIdx + 1);
+    });
   });
 }
 
