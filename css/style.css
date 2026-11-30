@@ -60,10 +60,10 @@ body {
 }
 
 .container {
-  width: 92%;
-  max-width: 1380px;
+  width: 95%;
+  max-width: 1460px;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 1rem;
 }
 
 /* ==========================================================================
@@ -80,10 +80,10 @@ body {
 }
 
 .header-inner {
-  width: 92%;
-  max-width: 1380px;
+  width: 95%;
+  max-width: 1460px;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 1rem;
   min-height: 70px;
   display: flex;
   align-items: center;
@@ -203,10 +203,10 @@ body {
 .hero-stage {
   position: relative;
   z-index: 2;
-  width: 92%;
-  max-width: 1380px;
+  width: 95%;
+  max-width: 1460px;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 1rem;
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
   align-items: center;
@@ -1049,67 +1049,88 @@ body {
   display: block;
 }
 
-/* Track 02 Panel: AI Health & Biological Visual Edits */
+/* Track 02 Panel: AI Health & Biological Visual Edits (No Giant White Box, Full Width Side-by-Side!) */
 .ai-health-showcase-card {
-  background: #FFFFFF;
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-lg);
-  padding: 1.75rem 2rem;
-  box-shadow: var(--shadow-card);
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+  background: transparent;
+  border: none;
+  padding: 0;
+  box-shadow: none;
 }
 
 .ai-health-header {
-  padding-bottom: 1.25rem;
-  margin-bottom: 1.5rem;
-  border-bottom: 1px solid var(--border-hairline);
+  background: #FCF7F5;
+  border: 1.5px solid var(--border-rose);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 1.65rem;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: var(--shadow-card);
 }
 
 .ai-health-title {
   font-family: var(--font-serif);
-  font-size: clamp(1.6rem, 2.3vw, 2.1rem);
+  font-size: clamp(1.6rem, 2.2vw, 2.05rem);
   font-weight: 700;
   color: var(--text-espresso);
-  margin: 0.45rem 0 0.35rem;
+  line-height: 1.12;
+  margin: 0.65rem 0 0.55rem;
 }
 
 .ai-health-sub {
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   color: var(--text-mocha);
-  max-width: 680px;
-  line-height: 1.58;
+  line-height: 1.6;
 }
 
 .ai-health-dual-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1.75rem;
-  max-width: 680px;
-  margin: 0 auto;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: none;
+  margin: 0;
 }
 
 .ai-health-video-card {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 0.65rem;
+  background: #FCF7F5;
+  border: 1.5px solid var(--border-rose);
+  border-radius: 22px;
+  padding: 0.85rem 0.9rem 0.95rem;
+  box-shadow: var(--shadow-card);
   cursor: pointer;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.ai-health-video-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-rose);
+  box-shadow: 0 18px 38px rgba(181, 86, 104, 0.16);
 }
 
 .ai-health-frame {
   position: relative;
   aspect-ratio: 9 / 16;
-  max-height: 490px;
-  border-radius: var(--radius-md);
+  max-height: 430px;
+  width: 100%;
+  margin: 0 auto;
+  border-radius: 14px;
   overflow: hidden;
   background: var(--bg-blush);
-  border: 1.5px solid var(--border-rose);
-  box-shadow: 0 12px 28px rgba(181, 86, 104, 0.1);
-  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  border: 1px solid var(--border-rose);
 }
 
 .ai-health-video-card:hover .ai-health-frame {
-  transform: translateY(-4px);
   border-color: var(--accent-rose);
-  box-shadow: 0 16px 34px rgba(181, 86, 104, 0.22);
 }
 
 .ai-health-frame video {
@@ -1310,8 +1331,9 @@ body {
 /* ==========================================================================
    03. SELECTED PROJECTS — Interactive Single-Viewport Studio
    ========================================================================== */
+/* 03. SELECTED PROJECTS: Full-Width 3-Part Horizontal Studio (No Giant White Box, Zero Wasted Side Space!) */
 .section-projects {
-  padding: 5.5rem 0;
+  padding: 4.5rem 0;
   border-bottom: 1px solid var(--border-hairline);
 }
 
@@ -1320,8 +1342,8 @@ body {
   align-items: flex-end;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 1.5rem;
-  margin-bottom: 2.25rem;
+  gap: 1.25rem;
+  margin-bottom: 1.65rem;
 }
 
 .project-nav-arrows {
@@ -1359,26 +1381,26 @@ body {
   border-radius: var(--radius-pill);
 }
 
-/* 03. SELECTED PROJECTS: Compact 280px Client List on Left + BIG Dual-Video Stage on Right! */
 .interactive-projects-studio {
   display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: 1.65rem;
-  align-items: start;
+  grid-template-columns: 270px 1fr;
+  gap: 1.4rem;
+  align-items: stretch;
 }
 
 .client-index-list {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  justify-content: space-between;
+  gap: 0.5rem;
 }
 
 .client-index-item {
   display: grid;
-  grid-template-columns: 28px 1fr auto;
+  grid-template-columns: 26px 1fr auto;
   align-items: center;
-  gap: 0.65rem;
-  padding: 0.85rem 1rem;
+  gap: 0.6rem;
+  padding: 0.78rem 0.95rem;
   background: #FFFFFF;
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
@@ -1398,7 +1420,7 @@ body {
   background: #F4DCE0;
   border-color: var(--accent-rose);
   color: var(--text-espresso);
-  transform: translateX(5px);
+  transform: translateX(4px);
   box-shadow: 0 12px 26px rgba(181, 86, 104, 0.14);
 }
 
@@ -1416,13 +1438,13 @@ body {
 .cli-text {
   display: flex;
   flex-direction: column;
-  gap: 0.1rem;
+  gap: 0.08rem;
   min-width: 0;
 }
 
 .cli-brand-big {
   font-family: var(--font-serif);
-  font-size: 1.18rem;
+  font-size: 1.15rem;
   font-weight: 700;
   color: var(--text-espresso);
   line-height: 1.12;
@@ -1433,7 +1455,7 @@ body {
 }
 
 .cli-tagline-sm {
-  font-size: 0.7rem;
+  font-size: 0.69rem;
   font-weight: 500;
   color: var(--text-mocha);
   letter-spacing: 0.01em;
@@ -1454,66 +1476,70 @@ body {
   transform: translate(2px, -2px);
 }
 
+/* Frameless Split Stage: [Fitted Client Brief Card on Left (290px)] + [2 Fitted Video Cards Side-by-Side on Right (1fr)] */
 .active-client-stage {
-  background: #FFFFFF;
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-lg);
-  padding: 1.65rem 2rem;
-  box-shadow: var(--shadow-card);
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 290px 1fr;
   gap: 1.4rem;
+  align-items: stretch;
+  background: transparent;
+  border: none;
+  padding: 0;
+  box-shadow: none;
 }
 
 .stage-meta-header {
+  background: #FCF7F5;
+  border: 1.5px solid var(--border-rose);
+  border-radius: 22px;
+  padding: 1.65rem 1.55rem;
+  box-shadow: var(--shadow-card);
   display: flex;
-  align-items: flex-end;
+  flex-direction: column;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
-  padding-bottom: 1.15rem;
-  border-bottom: 1px solid var(--border-hairline);
+  gap: 1.15rem;
 }
 
 .stage-header-left {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.55rem;
 }
 
 .stage-meta-top {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 0.55rem;
 }
 
 .stage-client-pill {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 700;
   color: var(--accent-rose);
-  background: var(--bg-pill);
-  padding: 0.2rem 0.65rem;
+  background: #F4DCE0;
+  border: 1px solid var(--border-rose);
+  padding: 0.22rem 0.65rem;
   border-radius: var(--radius-pill);
 }
 
 .stage-role-pill {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   color: var(--text-taupe);
 }
 
 .stage-title-inline {
   display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-top: 0.2rem;
 }
 
 .stage-brand-big {
   font-family: var(--font-serif);
-  font-size: clamp(1.85rem, 2.5vw, 2.35rem);
+  font-size: clamp(1.75rem, 2.3vw, 2.2rem);
   font-weight: 700;
   color: var(--text-espresso);
   line-height: 1.08;
@@ -1521,51 +1547,85 @@ body {
 
 .stage-tagline-sm {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 600;
+  font-size: 0.72rem;
+  font-weight: 700;
   letter-spacing: 0.06em;
   color: var(--accent-rose);
   text-transform: uppercase;
 }
 
 .stage-description {
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   color: var(--text-mocha);
-  line-height: 1.55;
-  max-width: 470px;
+  line-height: 1.6;
+  margin-top: 0.35rem;
+}
+
+.stage-brief-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--border-rose);
+}
+
+.stage-brief-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent-rose);
+}
+
+.stage-brief-hint {
+  font-size: 0.74rem;
+  color: var(--text-mocha);
+  line-height: 1.4;
 }
 
 .stage-dual-videos {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
-  max-width: 680px;
+  gap: 1.35rem;
   width: 100%;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
 }
 
 .stage-reel-card {
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  justify-content: space-between;
+  gap: 0.6rem;
   min-width: 0;
+  background: #FCF7F5;
+  border: 1.5px solid var(--border-rose);
+  border-radius: 22px;
+  padding: 0.8rem 0.85rem 0.9rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.stage-reel-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-rose);
+  box-shadow: 0 18px 36px rgba(181, 86, 104, 0.16);
 }
 
 .stage-reel-frame {
   position: relative;
   aspect-ratio: 9 / 16;
-  border-radius: var(--radius-md);
+  max-height: 430px;
+  width: 100%;
+  margin: 0 auto;
+  border-radius: 14px;
   overflow: hidden;
   background: var(--bg-blush);
-  border: 1.5px solid var(--border-rose);
-  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  border: 1px solid var(--border-rose);
 }
 
 .stage-reel-card:hover .stage-reel-frame {
-  transform: translateY(-4px);
   border-color: var(--accent-rose);
-  box-shadow: 0 14px 28px rgba(181, 86, 104, 0.2);
 }
 
 .stage-reel-frame video {
@@ -2238,6 +2298,7 @@ body {
   .about-split-layout,
   .showreel-interactive-deck,
   .ai-row-Grid,
+  .ai-health-showcase-card,
   .interactive-projects-studio,
   .active-client-stage,
   .phase-content-grid,
@@ -2373,12 +2434,13 @@ body {
   }
 
   .ai-health-showcase-card {
-    padding: 1.25rem;
+    padding: 0;
   }
 
   .ai-health-dual-grid {
     grid-template-columns: 1fr;
     max-width: 330px;
+    margin: 0 auto;
   }
 
   /* Horizontal swipeable client tabs on phones so all 6 clients take only 1 thin row! */
@@ -2402,7 +2464,6 @@ body {
     padding: 0.65rem 0.85rem;
   }
 
-  .active-client-stage,
   .phase-content-grid {
     padding: 1.35rem;
   }
