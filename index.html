@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=20261130e">
+  <link rel="stylesheet" href="css/style.css?v=20261130f">
 </head>
 <body>
 
@@ -40,8 +40,15 @@
   <main>
     <!-- ==========================================================================
          HERO SECTION — Interactive Scrollable C-Arc of Live Playing Videos
+         + Looping Showreel Background Video (1130(5).mp4)
          ========================================================================== -->
     <section class="hero-arc-section" id="home">
+      <!-- Showreel Background Video Layer -->
+      <div class="hero-bg-video-wrap" aria-hidden="true">
+        <video class="hero-bg-video" muted loop playsinline autoplay preload="auto" src="videos/hero_showreel_bg.mp4"></video>
+        <div class="hero-bg-overlay"></div>
+      </div>
+
       <div class="hero-stage">
 
         <!-- Left Side: Interactive Scrollable 3D C-Curve Video Arc (12 Playing Videos) -->
@@ -176,6 +183,7 @@
 
     <!-- ==========================================================================
          01. SHOWREEL — "PRESS PLAY. STAY AWHILE."
+         Options on Left · Fitted Cinema Video Stage on Right (No Messy White Box)
          ========================================================================== -->
     <section class="section-showreel" id="showreel">
       <div class="container">
@@ -186,80 +194,83 @@
           <span class="sec-tag">FEATURED HIGHLIGHTS</span>
         </div>
 
-        <div class="showreel-top-copy">
-          <h2 class="editorial-h2">
-            PRESS PLAY.<br>
-            <em>STAY AWHILE.</em>
-          </h2>
-          <p class="section-subcopy">
-            A little collection of stories, visuals and moments brought to life through editing.
-          </p>
-        </div>
-
         <div class="showreel-interactive-deck">
 
-          <!-- Left: Functioning Showreel Video Stage -->
-          <div class="showreel-player-card">
-            <div class="player-topbar">
-              <span class="player-dot-group"><i></i><i></i><i></i></span>
-              <span class="player-title-tag" id="reel-chapter-title">01 · VISUAL HOOK</span>
-              <span class="player-timecode" id="reel-timecode">00:00</span>
+          <!-- Left Side: Editorial Heading + Featured Editing Styles Options -->
+          <div class="showreel-options-column">
+            <div class="showreel-top-copy">
+              <h2 class="editorial-h2">
+                PRESS PLAY.<br>
+                <em>STAY AWHILE.</em>
+              </h2>
+              <p class="section-subcopy">
+                A little collection of stories, visuals and moments brought to life through editing. Select any editing style below to preview it in the stage.
+              </p>
             </div>
 
-            <div class="player-video-stage">
-              <video id="showreel-main-video" playsinline controls preload="metadata" poster="images/posters/card_3.png" src="videos/dyno rod/H1_Interceptor (3).mp4"></video>
-            </div>
+            <div class="showreel-sequence-panel">
+              <div class="sequence-header">
+                <span class="sequence-kicker">SHOWREEL HIGHLIGHTS · 04 STYLES</span>
+                <h3>Featured Editing Styles</h3>
+              </div>
 
-            <div class="player-footer-bar">
-              <span class="player-hint">Select any editing style to preview it in the player</span>
-              <button type="button" class="player-sound-btn" id="showreel-play-btn">▶ Play Video</button>
+              <div class="sequence-list" role="tablist">
+                <button type="button" class="sequence-row active"
+                        data-src="videos/dyno rod/H1_Interceptor (3).mp4"
+                        data-poster="images/posters/card_3.png"
+                        data-label="01 · VISUAL HOOK">
+                  <span class="seq-time">01</span>
+                  <span class="seq-content">Visual hook</span>
+                  <span class="seq-play-indicator">Playing ●</span>
+                </button>
+
+                <button type="button" class="sequence-row"
+                        data-src="videos/dragon property/P3_V2.mp4"
+                        data-poster="images/posters/card_2.png"
+                        data-label="02 · REAL ESTATE">
+                  <span class="seq-time">02</span>
+                  <span class="seq-content">Real estate</span>
+                  <span class="seq-play-indicator">Preview →</span>
+                </button>
+
+                <button type="button" class="sequence-row"
+                        data-src="videos/woodsman/Hook1_House3.mp4"
+                        data-poster="images/posters/card_12.png"
+                        data-label="03 · COMMERCIAL & PROMOTIONAL EDITS">
+                  <span class="seq-time">03</span>
+                  <span class="seq-content">Commercial and promotional edits</span>
+                  <span class="seq-play-indicator">Preview →</span>
+                </button>
+
+                <button type="button" class="sequence-row"
+                        data-src="videos/dragon property/P1_V1.mp4"
+                        data-poster="images/posters/card_1.png"
+                        data-label="04 · CAPTIONS & VISUAL CALLOUTS">
+                  <span class="seq-time">04</span>
+                  <span class="seq-content">Captions and visual callouts</span>
+                  <span class="seq-play-indicator">Preview →</span>
+                </button>
+              </div>
             </div>
           </div>
 
-          <!-- Right: Clean Editing Style Highlights (4 Core Styles, AI Highlights Removed) -->
-          <div class="showreel-sequence-panel">
-            <div class="sequence-header">
-              <span class="sequence-kicker">SHOWREEL HIGHLIGHTS</span>
-              <h3>Featured Editing Styles</h3>
-              <p>Click any category below to load and preview that editing style directly in the player.</p>
-            </div>
+          <!-- Right Side: Sleek Fitted Cinema Video Stage (Larger than Options, Zero Wasted White Box) -->
+          <div class="showreel-stage-column">
+            <div class="showreel-player-card">
+              <div class="player-topbar">
+                <span class="player-dot-group"><i></i><i></i><i></i></span>
+                <span class="player-title-tag" id="reel-chapter-title">01 · VISUAL HOOK</span>
+                <span class="player-timecode" id="reel-timecode">00:00</span>
+              </div>
 
-            <div class="sequence-list" role="tablist">
-              <button type="button" class="sequence-row active"
-                      data-src="videos/dyno rod/H1_Interceptor (3).mp4"
-                      data-poster="images/posters/card_3.png"
-                      data-label="01 · VISUAL HOOK">
-                <span class="seq-time">01</span>
-                <span class="seq-content">Visual hook</span>
-                <span class="seq-play-indicator">Playing ●</span>
-              </button>
+              <div class="player-video-stage">
+                <video id="showreel-main-video" playsinline controls preload="metadata" poster="images/posters/card_3.png" src="videos/dyno rod/H1_Interceptor (3).mp4"></video>
+              </div>
 
-              <button type="button" class="sequence-row"
-                      data-src="videos/dragon property/P3_V2.mp4"
-                      data-poster="images/posters/card_2.png"
-                      data-label="02 · REAL ESTATE">
-                <span class="seq-time">02</span>
-                <span class="seq-content">Real estate</span>
-                <span class="seq-play-indicator">Preview →</span>
-              </button>
-
-              <button type="button" class="sequence-row"
-                      data-src="videos/woodsman/Hook1_House3.mp4"
-                      data-poster="images/posters/card_12.png"
-                      data-label="03 · COMMERCIAL & PROMOTIONAL EDITS">
-                <span class="seq-time">03</span>
-                <span class="seq-content">Commercial and promotional edits</span>
-                <span class="seq-play-indicator">Preview →</span>
-              </button>
-
-              <button type="button" class="sequence-row"
-                      data-src="videos/dragon property/P1_V1.mp4"
-                      data-poster="images/posters/card_1.png"
-                      data-label="04 · CAPTIONS & VISUAL CALLOUTS">
-                <span class="seq-time">04</span>
-                <span class="seq-content">Captions and visual callouts</span>
-                <span class="seq-play-indicator">Preview →</span>
-              </button>
+              <div class="player-footer-bar">
+                <span class="player-hint">Active Showreel Preview</span>
+                <button type="button" class="player-sound-btn" id="showreel-play-btn">▶ Play Chapter</button>
+              </div>
             </div>
           </div>
 
@@ -269,7 +280,9 @@
     </section>
 
     <!-- ==========================================================================
-         02. AI VISUAL TRANSFORMATIONS — [1 Start Frame] → [3 Best Animations Side-by-Side]
+         02. AI VISUAL EDITING — Two Clickable AI Production Tracks:
+         Track 01: START FRAME → 3 BEST ANIMATIONS (Bringing Static Spaces Into Motion)
+         Track 02: AI HEALTH & BIOLOGICAL VISUALS (AI Test Trials Showcase)
          ========================================================================== -->
     <section class="section-ai-transforms" id="ai-showcase">
       <div class="container">
@@ -277,136 +290,236 @@
         <div class="section-index-row">
           <span class="sec-num">02. AI Visual Editing</span>
           <span class="sec-line"></span>
-          <span class="sec-tag">START FRAME → 3 BEST ANIMATIONS</span>
+          <span class="sec-tag" id="ai-sec-right-tag">START FRAME → 3 BEST ANIMATIONS</span>
         </div>
 
         <div class="ai-section-header">
           <div>
-            <h2 class="editorial-h2">
+            <h2 class="editorial-h2" id="ai-main-heading">
               BRINGING STATIC SPACES<br>
               <em>INTO MOTION.</em>
             </h2>
-            <p class="section-subcopy">
+            <p class="section-subcopy" id="ai-main-subcopy">
               Turning a single start frame into three distinct AI room-furnishing animations — from 3D wireframe sketching to full interior transformations.
             </p>
           </div>
         </div>
 
-        <!-- Two Stacked Transformation Rows: Each row has [1 Start Frame] -> [3 Best Animations Side-by-Side] -->
-        <div class="ai-rows-stack">
+        <!-- Two Clickable Specialized AI Track Cards (Pic 5 Style) -->
+        <div class="ai-tracks-switcher" role="tablist" aria-label="AI Visual Editing Tracks">
 
-          <!-- ROW 1: Loft Bedroom Start Frame -> 3 Best Animations -->
-          <article class="ai-row-card">
-            <div class="ai-row-Grid">
+          <!-- TRACK 01: Start Frame -> 3 Best Animations -->
+          <button type="button" class="ai-track-card active" data-ai-track="spatial" role="tab" aria-selected="true">
+            <div class="ai-track-top">
+              <span class="ai-track-badge"><i class="track-dot"></i> START FRAME → 3 BEST ANIMATIONS</span>
+              <span class="ai-track-num">TRACK 01</span>
+            </div>
+            <h3 class="ai-track-title">Bringing Static Spaces Into Motion</h3>
+            <p class="ai-track-desc">
+              Turning a single static interior start frame into three distinct AI room-furnishing animations — 3D wireframe sketches, crystal reveals, and furniture pop-ins.
+            </p>
+            <div class="ai-track-footer">
+              <span class="ai-track-count"><i class="count-dot"></i> 2 Room Sets · 6 AI Animations</span>
+              <span class="ai-track-cta">Explore Track →</span>
+            </div>
+          </button>
 
-              <!-- Left: 1 Start Frame -->
-              <div class="ai-start-column">
-                <div class="ai-col-header">
-                  <span class="ai-badge-outline">START FRAME · 01</span>
-                  <span class="ai-col-title">Loft Bedroom</span>
+          <!-- TRACK 02: AI Health & Biological Visuals (2 Videos from AI TEST TRIALS) -->
+          <button type="button" class="ai-track-card" data-ai-track="health" role="tab" aria-selected="false">
+            <div class="ai-track-top">
+              <span class="ai-track-badge"><i class="track-dot"></i> AI HEALTH &amp; MEDICAL STORYTELLING</span>
+              <span class="ai-track-num">TRACK 02</span>
+            </div>
+            <h3 class="ai-track-title">AI Health &amp; Wellness Visual Edits</h3>
+            <p class="ai-track-desc">
+              High-retention 3D anatomical and microscopic biological visualizations paired with medical authority hooks, kinetic captions, and direct-response storytelling.
+            </p>
+            <div class="ai-track-footer">
+              <span class="ai-track-count"><i class="count-dot"></i> 2 Full AI Health Edits</span>
+              <span class="ai-track-cta">Explore Track →</span>
+            </div>
+          </button>
+
+        </div>
+
+        <!-- ======================================================================
+             TRACK 01 PANEL: [1 Start Frame] → [3 Best Animations Side-by-Side] (Pic 4)
+             ====================================================================== -->
+        <div class="ai-track-panel active" id="ai-panel-spatial">
+          <div class="ai-rows-stack">
+
+            <!-- ROW 1: Loft Bedroom Start Frame -> 3 Best Animations -->
+            <article class="ai-row-card">
+              <div class="ai-row-Grid">
+
+                <!-- Left: 1 Start Frame -->
+                <div class="ai-start-column">
+                  <div class="ai-col-header">
+                    <span class="ai-badge-outline">START FRAME · 01</span>
+                    <span class="ai-col-title">Loft Bedroom</span>
+                  </div>
+                  <div class="ai-media-frame is-start-frame">
+                    <img src="images/ai/start_bed.jpg" alt="Start frame of loft bedroom">
+                    <span class="ai-frame-pill">Start Frame</span>
+                  </div>
                 </div>
-                <div class="ai-media-frame is-start-frame">
-                  <img src="images/ai/start_bed.jpg" alt="Start frame of loft bedroom">
-                  <span class="ai-frame-pill">Start Frame</span>
-                </div>
-              </div>
 
-              <!-- Center: Arrow Divider -->
-              <div class="ai-arrow-bridge" aria-hidden="true">
-                <div class="ai-arrow-line"></div>
-                <div class="ai-arrow-icon">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
-                </div>
-                <div class="ai-arrow-line"></div>
-              </div>
-
-              <!-- Right: 3 Best Animations Side-by-Side -->
-              <div class="ai-three-column">
-                <div class="ai-col-header">
-                  <span class="ai-badge-rose">3 BEST ANIMATIONS</span>
-                  <span class="ai-col-title">AI Room Furnishing Variations · Click any animation to expand</span>
+                <!-- Center: Arrow Divider -->
+                <div class="ai-arrow-bridge" aria-hidden="true">
+                  <div class="ai-arrow-line"></div>
+                  <div class="ai-arrow-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </div>
+                  <div class="ai-arrow-line"></div>
                 </div>
 
-                <div class="ai-trio-grid">
-                  <div class="ai-media-frame ai-playable-card" data-video-src="videos/ai/bed_anim_1.mp4" data-client="AI Visual Editing" data-title="LOFT BEDROOM · ANIMATION 01">
-                    <video class="ai-loop-video" muted loop playsinline autoplay preload="metadata" poster="images/ai/start_bed.jpg" src="videos/ai/bed_anim_1.mp4"></video>
-                    <span class="ai-frame-pill pill-dark">01 · Wireframe Sketch</span>
+                <!-- Right: 3 Best Animations Side-by-Side -->
+                <div class="ai-three-column">
+                  <div class="ai-col-header">
+                    <span class="ai-badge-rose">3 BEST ANIMATIONS</span>
+                    <span class="ai-col-title">AI Room Furnishing Variations · Click any animation to expand</span>
                   </div>
 
-                  <div class="ai-media-frame ai-playable-card" data-video-src="videos/ai/bed_anim_2.mp4" data-client="AI Visual Editing" data-title="LOFT BEDROOM · ANIMATION 02">
-                    <video class="ai-loop-video" muted loop playsinline autoplay preload="metadata" poster="images/ai/start_bed.jpg" src="videos/ai/bed_anim_2.mp4"></video>
-                    <span class="ai-frame-pill pill-dark">02 · Crystal Reveal</span>
-                  </div>
+                  <div class="ai-trio-grid">
+                    <div class="ai-media-frame ai-playable-card" data-video-src="videos/ai/bed_anim_1.mp4" data-client="AI Visual Editing" data-title="LOFT BEDROOM · ANIMATION 01">
+                      <video class="ai-loop-video" muted loop playsinline autoplay preload="metadata" poster="images/ai/start_bed.jpg" src="videos/ai/bed_anim_1.mp4"></video>
+                      <span class="ai-frame-pill pill-dark">01 · Wireframe Sketch</span>
+                    </div>
 
-                  <div class="ai-media-frame ai-playable-card" data-video-src="videos/ai/bed_anim_3.mp4" data-client="AI Visual Editing" data-title="LOFT BEDROOM · ANIMATION 03">
-                    <video class="ai-loop-video" muted loop playsinline autoplay preload="metadata" poster="images/ai/start_bed.jpg" src="videos/ai/bed_anim_3.mp4"></video>
-                    <span class="ai-frame-pill pill-dark">03 · Vertical Outpaint</span>
+                    <div class="ai-media-frame ai-playable-card" data-video-src="videos/ai/bed_anim_2.mp4" data-client="AI Visual Editing" data-title="LOFT BEDROOM · ANIMATION 02">
+                      <video class="ai-loop-video" muted loop playsinline autoplay preload="metadata" poster="images/ai/start_bed.jpg" src="videos/ai/bed_anim_2.mp4"></video>
+                      <span class="ai-frame-pill pill-dark">02 · Crystal Reveal</span>
+                    </div>
+
+                    <div class="ai-media-frame ai-playable-card" data-video-src="videos/ai/bed_anim_3.mp4" data-client="AI Visual Editing" data-title="LOFT BEDROOM · ANIMATION 03">
+                      <video class="ai-loop-video" muted loop playsinline autoplay preload="metadata" poster="images/ai/start_bed.jpg" src="videos/ai/bed_anim_3.mp4"></video>
+                      <span class="ai-frame-pill pill-dark">03 · Furniture Pop-In</span>
+                    </div>
                   </div>
                 </div>
+
               </div>
+            </article>
+
+            <!-- ROW 2: Empty Room Start Frame -> 3 Best Animations -->
+            <article class="ai-row-card">
+              <div class="ai-row-Grid">
+
+                <!-- Left: 1 Start Frame -->
+                <div class="ai-start-column">
+                  <div class="ai-col-header">
+                    <span class="ai-badge-outline">START FRAME · 02</span>
+                    <span class="ai-col-title">Empty Room</span>
+                  </div>
+                  <div class="ai-media-frame is-start-frame">
+                    <img src="images/ai/start_room.jpg" alt="Start frame of empty room">
+                    <span class="ai-frame-pill">Start Frame</span>
+                  </div>
+                </div>
+
+                <!-- Center: Arrow Divider -->
+                <div class="ai-arrow-bridge" aria-hidden="true">
+                  <div class="ai-arrow-line"></div>
+                  <div class="ai-arrow-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </div>
+                  <div class="ai-arrow-line"></div>
+                </div>
+
+                <!-- Right: 3 Best Animations Side-by-Side -->
+                <div class="ai-three-column">
+                  <div class="ai-col-header">
+                    <span class="ai-badge-rose">3 BEST ANIMATIONS</span>
+                    <span class="ai-col-title">AI Room Transformation Variations · Click any animation to expand</span>
+                  </div>
+
+                  <div class="ai-trio-grid">
+                    <div class="ai-media-frame ai-playable-card" data-video-src="videos/ai/room_anim_1.mp4" data-client="AI Visual Editing" data-title="EMPTY ROOM · ANIMATION 01">
+                      <video class="ai-loop-video" muted loop playsinline autoplay preload="metadata" poster="images/ai/start_room.jpg" src="videos/ai/room_anim_1.mp4"></video>
+                      <span class="ai-frame-pill pill-dark">01 · Wireframe Blueprint</span>
+                    </div>
+
+                    <div class="ai-media-frame ai-playable-card" data-video-src="videos/ai/room_anim_2.mp4" data-client="AI Visual Editing" data-title="EMPTY ROOM · ANIMATION 02">
+                      <video class="ai-loop-video" muted loop playsinline autoplay preload="metadata" poster="images/ai/start_room.jpg" src="videos/ai/room_anim_2.mp4"></video>
+                      <span class="ai-frame-pill pill-dark">02 · Timber Assembly</span>
+                    </div>
+
+                    <div class="ai-media-frame ai-playable-card" data-video-src="videos/ai/room_anim_3.mp4" data-client="AI Visual Editing" data-title="EMPTY ROOM · ANIMATION 03">
+                      <video class="ai-loop-video" muted loop playsinline autoplay preload="metadata" poster="images/ai/start_room.jpg" src="videos/ai/room_anim_3.mp4"></video>
+                      <span class="ai-frame-pill pill-dark">03 · Hologram Reveal</span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- ======================================================================
+             TRACK 02 PANEL: AI Health & Wellness Visual Edits (2 Videos from AI TEST TRIALS)
+             ====================================================================== -->
+        <div class="ai-track-panel" id="ai-panel-health">
+          <div class="ai-health-showcase-card">
+            <div class="ai-health-header">
+              <div>
+                <span class="ai-badge-rose">TRACK 02 · AI HEALTH &amp; BIOLOGICAL STORYTELLING</span>
+                <h3 class="ai-health-title">3D Anatomical &amp; Wellness Direct-Response Edits</h3>
+                <p class="ai-health-sub">
+                  Combining 3D anatomical gut &amp; microbiome animations with medical speaker cutaways, dynamic hooks, and high-retention caption pacing. Click either edit to watch fullscreen with audio.
+                </p>
+              </div>
+            </div>
+
+            <div class="ai-health-dual-grid">
+
+              <!-- AI Health Video 01: 3D Gut & Microbiome Anatomical Explainer (Watermark Removed) -->
+              <article class="ai-health-video-card ai-playable-card"
+                       data-video-src="videos/ai/health_trial_1.mp4"
+                       data-client="AI Health & Medical Visuals"
+                       data-title="3D ANATOMICAL GUT & MICROBIOME EXPLAINER · EDIT 01">
+                <div class="ai-health-frame">
+                  <span class="stage-cut-badge">AI HEALTH · 01</span>
+                  <video class="ai-health-video" muted loop playsinline preload="metadata" poster="images/ai/health_poster_1.jpg" src="videos/ai/health_trial_1.mp4"></video>
+                  <button type="button" class="stage-expand-btn">▶ Watch w/ Sound</button>
+                </div>
+                <div class="ai-health-meta">
+                  <div>
+                    <h4>3D Anatomical Gut &amp; Clinical Storytelling</h4>
+                    <p>3D transparent digestive visualization paired with doctor authority cutaways and kinetic captions.</p>
+                  </div>
+                  <span class="stage-open-hint">Fullscreen ↗</span>
+                </div>
+              </article>
+
+              <!-- AI Health Video 02: AllFemme Microscopic & UGC Wellness Edit -->
+              <article class="ai-health-video-card ai-playable-card"
+                       data-video-src="videos/ai/health_trial_2.mp4"
+                       data-client="AI Health & Wellness Visuals"
+                       data-title="MICROSCOPIC FLORA & UGC WELLNESS STORY · EDIT 02">
+                <div class="ai-health-frame">
+                  <span class="stage-cut-badge">AI HEALTH · 02</span>
+                  <video class="ai-health-video" muted loop playsinline preload="metadata" poster="images/ai/health_poster_2.jpg" src="videos/ai/health_trial_2.mp4"></video>
+                  <button type="button" class="stage-expand-btn">▶ Watch w/ Sound</button>
+                </div>
+                <div class="ai-health-meta">
+                  <div>
+                    <h4>Microscopic Biological &amp; Wellness Hook Edit</h4>
+                    <p>High-retention lifestyle hook blended with 3D microscopic flora renders and bold callout captions.</p>
+                  </div>
+                  <span class="stage-open-hint">Fullscreen ↗</span>
+                </div>
+              </article>
 
             </div>
-          </article>
-
-          <!-- ROW 2: Empty Room Start Frame -> 3 Best Animations -->
-          <article class="ai-row-card">
-            <div class="ai-row-Grid">
-
-              <!-- Left: 1 Start Frame -->
-              <div class="ai-start-column">
-                <div class="ai-col-header">
-                  <span class="ai-badge-outline">START FRAME · 02</span>
-                  <span class="ai-col-title">Empty Room</span>
-                </div>
-                <div class="ai-media-frame is-start-frame">
-                  <img src="images/ai/start_room.jpg" alt="Start frame of empty room">
-                  <span class="ai-frame-pill">Start Frame</span>
-                </div>
-              </div>
-
-              <!-- Center: Arrow Divider -->
-              <div class="ai-arrow-bridge" aria-hidden="true">
-                <div class="ai-arrow-line"></div>
-                <div class="ai-arrow-icon">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
-                </div>
-                <div class="ai-arrow-line"></div>
-              </div>
-
-              <!-- Right: 3 Best Animations Side-by-Side -->
-              <div class="ai-three-column">
-                <div class="ai-col-header">
-                  <span class="ai-badge-rose">3 BEST ANIMATIONS</span>
-                  <span class="ai-col-title">AI Room Transformation Variations · Click any animation to expand</span>
-                </div>
-
-                <div class="ai-trio-grid">
-                  <div class="ai-media-frame ai-playable-card" data-video-src="videos/ai/room_anim_1.mp4" data-client="AI Visual Editing" data-title="EMPTY ROOM · ANIMATION 01">
-                    <video class="ai-loop-video" muted loop playsinline autoplay preload="metadata" poster="images/ai/start_room.jpg" src="videos/ai/room_anim_1.mp4"></video>
-                    <span class="ai-frame-pill pill-dark">01 · Wireframe Blueprint</span>
-                  </div>
-
-                  <div class="ai-media-frame ai-playable-card" data-video-src="videos/ai/room_anim_2.mp4" data-client="AI Visual Editing" data-title="EMPTY ROOM · ANIMATION 02">
-                    <video class="ai-loop-video" muted loop playsinline autoplay preload="metadata" poster="images/ai/start_room.jpg" src="videos/ai/room_anim_2.mp4"></video>
-                    <span class="ai-frame-pill pill-dark">02 · Timber Assembly</span>
-                  </div>
-
-                  <div class="ai-media-frame ai-playable-card" data-video-src="videos/ai/room_anim_3.mp4" data-client="AI Visual Editing" data-title="EMPTY ROOM · ANIMATION 03">
-                    <video class="ai-loop-video" muted loop playsinline autoplay preload="metadata" poster="images/ai/start_room.jpg" src="videos/ai/room_anim_3.mp4"></video>
-                    <span class="ai-frame-pill pill-dark">03 · Hologram Reveal</span>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </article>
-
+          </div>
         </div>
 
       </div>
@@ -819,6 +932,6 @@
   <!-- Copy Notification Toast -->
   <div class="toast" id="copy-toast" role="status" aria-live="polite">Copied!</div>
 
-  <script src="js/main.js?v=20261130e"></script>
+  <script src="js/main.js?v=20261130f"></script>
 </body>
 </html>

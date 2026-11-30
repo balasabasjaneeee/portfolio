@@ -201,7 +201,18 @@ function initScrollableVideoArc() {
 
   let isHeroVisible = true;
 
+  const heroBgVideo = document.querySelector('.hero-bg-video');
+
   const playVisibleArcVideos = () => {
+    if (heroBgVideo) {
+      heroBgVideo.muted = true;
+      heroBgVideo.playsInline = true;
+      if (isHeroVisible) {
+        heroBgVideo.play().catch(() => {});
+      } else {
+        heroBgVideo.pause();
+      }
+    }
     cards.forEach((card) => {
       const vid = card.querySelector('video');
       if (!vid) return;
@@ -442,11 +453,20 @@ function initShowreelChapterPlayer() {
 }
 
 // --------------------------------------------------------------------------
-// 2b. AI Visual Transformations ([1 Start Frame] -> [3 Best Animations Side-by-Side])
+// 2b. AI Visual Transformations — Two Clickable AI Production Tracks:
+//     Track 01: [1 Start Frame] -> [3 Best Animations Side-by-Side]
+//     Track 02: AI Health & Biological Visual Edits (2 Videos from AI TEST TRIALS)
 // --------------------------------------------------------------------------
 function initAiTransformShowcases() {
   const aiVideos = document.querySelectorAll('.ai-loop-video');
+  const healthVideos = document.querySelectorAll('.ai-health-video');
   const playableCards = document.querySelectorAll('.ai-playable-card');
+  const trackCards = Array.from(document.querySelectorAll('.ai-track-card'));
+  const panelSpatial = document.getElementById('ai-panel-spatial');
+  const panelHealth = document.getElementById('ai-panel-health');
+  const secRightTag = document.getElementById('ai-sec-right-tag');
+  const mainHeading = document.getElementById('ai-main-heading');
+  const mainSubcopy = document.getElementById('ai-main-subcopy');
 
   // Loop the active middle transformation phase (0.6s -> 4.6s) and stagger start times
   // so all 3 videos in a row never pause on the identical end bed frame!
@@ -475,7 +495,54 @@ function initAiTransformShowcases() {
     vid.play().catch(() => {});
   });
 
-  // Clicking any of the 3 animation cards opens it fullscreen in the Lightbox
+  // Switch between Track 01 (Spatial Room Animations) and Track 02 (AI Health Visuals)
+  trackCards.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetTrack = btn.getAttribute('data-ai-track') || 'spatial';
+
+      trackCards.forEach((b) => {
+        const isCurrent = b === btn;
+        b.classList.toggle('active', isCurrent);
+        b.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+      });
+
+      if (targetTrack === 'health') {
+        if (panelSpatial) panelSpatial.classList.remove('active');
+        if (panelHealth) panelHealth.classList.add('active');
+        if (secRightTag) secRightTag.textContent = 'AI HEALTH & BIOLOGICAL VISUALS';
+        if (mainHeading) {
+          mainHeading.innerHTML = 'AI HEALTH &amp; MEDICAL<br><em>VISUAL STORYTELLING.</em>';
+        }
+        if (mainSubcopy) {
+          mainSubcopy.textContent =
+            '3D anatomical and microscopic biological visualizations paired with medical authority hooks, kinetic captions, and direct-response storytelling.';
+        }
+
+        aiVideos.forEach((v) => v.pause());
+        healthVideos.forEach((hv) => {
+          hv.muted = true;
+          hv.playsInline = true;
+          hv.play().catch(() => {});
+        });
+      } else {
+        if (panelHealth) panelHealth.classList.remove('active');
+        if (panelSpatial) panelSpatial.classList.add('active');
+        if (secRightTag) secRightTag.textContent = 'START FRAME → 3 BEST ANIMATIONS';
+        if (mainHeading) {
+          mainHeading.innerHTML = 'BRINGING STATIC SPACES<br><em>INTO MOTION.</em>';
+        }
+        if (mainSubcopy) {
+          mainSubcopy.textContent =
+            'Turning a single start frame into three distinct AI room-furnishing animations — from 3D wireframe sketching to full interior transformations.';
+        }
+
+        healthVideos.forEach((hv) => hv.pause());
+        aiVideos.forEach((v) => v.play().catch(() => {}));
+      }
+    });
+  });
+
+  // Clicking any animation card or AI Health card opens it fullscreen with audio in the Lightbox
   playableCards.forEach((card) => {
     card.addEventListener('click', () => {
       const src = card.getAttribute('data-video-src') || '';

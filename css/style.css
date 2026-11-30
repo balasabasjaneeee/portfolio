@@ -156,6 +156,7 @@ body {
 
 /* ==========================================================================
    HERO SECTION — Interactive Scrollable 3D C-Curve Video Arc + Giant Wordmark
+   + Looping Showreel Background Video (1130(5).mp4)
    ========================================================================== */
 .hero-arc-section {
   position: relative;
@@ -163,16 +164,44 @@ body {
   display: flex;
   align-items: center;
   border-bottom: 1px solid var(--border-hairline);
-  background:
-    radial-gradient(circle at 26% 50%, rgba(217, 143, 137, 0.16) 0%, transparent 52%),
-    radial-gradient(circle at 82% 24%, rgba(242, 228, 223, 0.7) 0%, transparent 48%),
-    var(--bg-cream);
+  background: var(--bg-cream);
   overflow: hidden;
   padding: 2rem 0 3.5rem;
 }
 
+.hero-bg-video-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-bg-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0.42;
+  filter: saturate(1.06);
+}
+
+.hero-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(251, 248, 245, 0.72) 0%,
+      rgba(251, 248, 245, 0.56) 44%,
+      rgba(251, 248, 245, 0.84) 72%,
+      rgba(251, 248, 245, 0.90) 100%
+    );
+}
+
 .hero-stage {
   position: relative;
+  z-index: 2;
   width: 92%;
   max-width: 1380px;
   margin: 0 auto;
@@ -592,133 +621,43 @@ body {
 }
 
 /* ==========================================================================
-   02. SHOWREEL SECTION
+   01. SHOWREEL SECTION — Options on Left, Sleek Fitted Cinema Player on Right
+   (No Clunky White Box Around the Video!)
    ========================================================================== */
 .section-showreel {
-  padding: 5.5rem 0;
+  padding: 5rem 0;
   background: var(--bg-blush);
   border-bottom: 1px solid var(--border-hairline);
 }
 
-.showreel-top-copy {
-  margin-bottom: 2.5rem;
-}
-
-/* 01. SHOWREEL: Video Player Stage on Left is BIGGER than the Side Menu on Right! */
 .showreel-interactive-deck {
   display: grid;
-  grid-template-columns: 1.35fr 0.85fr;
-  gap: 2rem;
+  grid-template-columns: 1fr 415px;
+  gap: 3.25rem;
   align-items: center;
 }
 
-.showreel-player-card {
-  background: #FFFFFF;
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-lg);
-  padding: 1.35rem 1.75rem;
-  box-shadow: var(--shadow-card);
+.showreel-options-column {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  gap: 1.65rem;
 }
 
-.player-topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.15rem 0.25rem 0.9rem;
-}
-
-.player-dot-group {
-  display: flex;
-  gap: 5px;
-  flex-shrink: 0;
-}
-
-.player-dot-group i {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent-rose);
-  opacity: 0.45;
-  display: inline-block;
-}
-
-.player-title-tag {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--accent-rose);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.player-timecode {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-taupe);
-  flex-shrink: 0;
-}
-
-.player-video-stage {
-  width: 100%;
-  max-width: 390px;
-  margin: 0 auto;
-  aspect-ratio: 9 / 16;
-  max-height: 540px;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  background: #14100F;
-  box-shadow: 0 14px 34px rgba(35, 25, 24, 0.14);
-}
-
-.player-video-stage video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.player-footer-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  padding: 0.85rem 0.5rem 0.2rem;
-}
-
-.player-hint {
-  font-size: 0.75rem;
-  color: var(--text-mocha);
-}
-
-.player-sound-btn {
-  padding: 0.42rem 0.9rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--accent-rose);
-  background: var(--accent-rose);
-  color: #FFFFFF;
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
+.showreel-top-copy {
+  margin-bottom: 0;
 }
 
 .showreel-sequence-panel {
-  background: #FFFFFF;
-  border: 1px solid var(--border-hairline);
+  background: rgba(251, 248, 245, 0.82);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-rose);
   border-radius: var(--radius-lg);
-  padding: 2rem;
-  box-shadow: var(--shadow-card);
+  padding: 1.6rem 1.75rem;
+  box-shadow: 0 12px 30px rgba(35, 25, 24, 0.05);
 }
 
 .sequence-header {
-  margin-bottom: 1.35rem;
+  margin-bottom: 1.15rem;
 }
 
 .sequence-kicker {
@@ -731,15 +670,10 @@ body {
 
 .sequence-header h3 {
   font-family: var(--font-serif);
-  font-size: 1.7rem;
+  font-size: 1.65rem;
   font-weight: 700;
   color: var(--text-espresso);
-  margin: 0.15rem 0 0.25rem;
-}
-
-.sequence-header p {
-  font-size: 0.86rem;
-  color: var(--text-mocha);
+  margin: 0.15rem 0 0;
 }
 
 .sequence-list {
@@ -750,44 +684,47 @@ body {
 
 .sequence-row {
   display: grid;
-  grid-template-columns: 38px 1fr auto;
+  grid-template-columns: 36px 1fr auto;
   align-items: center;
   gap: 0.85rem;
   width: 100%;
-  padding: 0.9rem 1.1rem;
-  background: var(--bg-cream);
+  padding: 0.95rem 1.15rem;
+  background: #FFFFFF;
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-sm);
   text-align: left;
   font-family: var(--font-sans);
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: all 0.2s ease;
 }
 
 .sequence-row:hover {
   border-color: var(--accent-rose);
   background: var(--bg-pill);
+  transform: translateX(3px);
 }
 
 .sequence-row.active {
-  background: var(--accent-rose);
-  border-color: var(--accent-rose);
+  background: var(--text-espresso);
+  border-color: var(--text-espresso);
   color: #FFFFFF;
+  transform: translateX(5px);
+  box-shadow: 0 10px 24px rgba(35, 25, 24, 0.14);
 }
 
 .seq-time {
   font-family: var(--font-mono);
   font-size: 0.76rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--accent-rose);
 }
 
 .sequence-row.active .seq-time {
-  color: rgba(255, 255, 255, 0.9);
+  color: #E8A6B2;
 }
 
 .seq-content {
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 700;
   color: var(--text-espresso);
 }
@@ -804,22 +741,402 @@ body {
 }
 
 .sequence-row.active .seq-play-indicator {
-  color: #FFFFFF;
+  color: #E8A6B2;
   font-weight: 700;
 }
 
+/* Right Side: Fitted Deep Espresso Cinema Frame (Zero Wasted White Space) */
+.showreel-stage-column {
+  display: flex;
+  justify-content: center;
+}
+
+.showreel-player-card {
+  width: 100%;
+  max-width: 395px;
+  background: #1B1312;
+  border: 1.5px solid rgba(181, 86, 104, 0.38);
+  border-radius: 22px;
+  padding: 0.95rem 1.05rem 1.05rem;
+  box-shadow: 0 24px 54px rgba(35, 25, 24, 0.24);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.player-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.1rem 0.25rem;
+}
+
+.player-dot-group {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.player-dot-group i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #E8A6B2;
+  opacity: 0.75;
+  display: inline-block;
+}
+
+.player-title-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #F5EAE6;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.player-timecode {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: rgba(245, 234, 230, 0.65);
+  flex-shrink: 0;
+}
+
+.player-video-stage {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  max-height: 560px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0F0A09;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.player-video-stage video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.player-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.15rem 0.25rem 0;
+}
+
+.player-hint {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: rgba(245, 234, 230, 0.72);
+}
+
+.player-sound-btn {
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--accent-rose);
+  background: var(--accent-rose);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.player-sound-btn:hover {
+  background: var(--accent-rose-dark);
+  transform: translateY(-1px);
+}
+
 /* ==========================================================================
-   02. AI VISUAL TRANSFORMATIONS — Compact, Balanced & Clean
-   Start Frame on Left is Smaller; 3 Animation Videos on Right are Bigger!
+   02. AI VISUAL EDITING — Two Clickable Production Tracks (Pic 5 Style)
+   + Track 01: [1 Start Frame] → [3 Best Animations Side-by-Side] (Pic 4)
+   + Track 02: AI Health & Biological Visual Edits (2 Videos from AI TEST TRIALS)
    ========================================================================== */
 .section-ai-transforms {
-  padding: 4.5rem 0;
+  padding: 4.75rem 0;
   background: var(--bg-cream);
   border-bottom: 1px solid var(--border-hairline);
 }
 
 .ai-section-header {
+  margin-bottom: 1.5rem;
+}
+
+/* Two Clickable Track Cards Switcher (Pic 5 Inspiration) */
+.ai-tracks-switcher {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
   margin-bottom: 1.85rem;
+}
+
+.ai-track-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  font-family: var(--font-sans);
+  padding: 1.45rem 1.65rem;
+  border-radius: var(--radius-lg);
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-hairline);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: all 0.24s ease;
+}
+
+.ai-track-card:hover {
+  border-color: var(--accent-rose);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(181, 86, 104, 0.14);
+}
+
+.ai-track-card.active {
+  background: #1E1514;
+  border-color: #B55668;
+  color: #FFFFFF;
+  box-shadow: 0 20px 44px rgba(35, 25, 24, 0.22);
+}
+
+.ai-track-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+  width: 100%;
+}
+
+.ai-track-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.28rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-pill);
+  border: 1px solid var(--border-rose);
+  color: var(--accent-rose);
+}
+
+.ai-track-card.active .ai-track-badge {
+  background: rgba(181, 86, 104, 0.2);
+  border-color: rgba(232, 166, 178, 0.45);
+  color: #F3B6C2;
+}
+
+.track-dot,
+.count-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-rose);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.ai-track-card.active .track-dot,
+.ai-track-card.active .count-dot {
+  background: #F3B6C2;
+  box-shadow: 0 0 8px rgba(243, 182, 194, 0.8);
+}
+
+.ai-track-num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-taupe);
+}
+
+.ai-track-card.active .ai-track-num {
+  color: rgba(245, 234, 230, 0.62);
+}
+
+.ai-track-title {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-espresso);
+  margin-bottom: 0.45rem;
+}
+
+.ai-track-card.active .ai-track-title {
+  color: #FFFFFF;
+}
+
+.ai-track-desc {
+  font-size: 0.84rem;
+  line-height: 1.58;
+  color: var(--text-mocha);
+  margin-bottom: 1.1rem;
+}
+
+.ai-track-card.active .ai-track-desc {
+  color: rgba(245, 234, 230, 0.78);
+}
+
+.ai-track-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.ai-track-card.active .ai-track-footer {
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+.ai-track-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-espresso);
+}
+
+.ai-track-card.active .ai-track-count {
+  color: #F5EAE6;
+}
+
+.ai-track-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.95rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--bg-cream);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-espresso);
+  transition: all 0.2s ease;
+}
+
+.ai-track-card:hover .ai-track-cta {
+  border-color: var(--accent-rose);
+  color: var(--accent-rose);
+}
+
+.ai-track-card.active .ai-track-cta {
+  background: var(--accent-rose);
+  border-color: var(--accent-rose);
+  color: #FFFFFF;
+}
+
+.ai-track-panel {
+  display: none;
+}
+
+.ai-track-panel.active {
+  display: block;
+}
+
+/* Track 02 Panel: AI Health & Biological Visual Edits */
+.ai-health-showcase-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 2rem;
+  box-shadow: var(--shadow-card);
+}
+
+.ai-health-header {
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.ai-health-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 2.3vw, 2.1rem);
+  font-weight: 700;
+  color: var(--text-espresso);
+  margin: 0.45rem 0 0.35rem;
+}
+
+.ai-health-sub {
+  font-size: 0.88rem;
+  color: var(--text-mocha);
+  max-width: 680px;
+  line-height: 1.58;
+}
+
+.ai-health-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.ai-health-video-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  cursor: pointer;
+}
+
+.ai-health-frame {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  max-height: 490px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #181211;
+  border: 1.5px solid var(--border-hairline);
+  box-shadow: 0 12px 28px rgba(35, 25, 24, 0.1);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.ai-health-video-card:hover .ai-health-frame {
+  transform: translateY(-4px);
+  border-color: var(--accent-rose);
+  box-shadow: 0 16px 34px rgba(181, 86, 104, 0.22);
+}
+
+.ai-health-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ai-health-meta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0 0.2rem;
+}
+
+.ai-health-meta h4 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-espresso);
+  margin-bottom: 0.18rem;
+}
+
+.ai-health-meta p {
+  font-size: 0.76rem;
+  color: var(--text-mocha);
+  line-height: 1.45;
 }
 
 .ai-rows-stack {
@@ -1943,10 +2260,16 @@ body {
     transform: rotate(90deg);
   }
 
-  /* On tablet/phone, keep Showreel player and styles side-by-side on medium tablets, or compact above */
+  /* On tablet, keep Showreel options on left and fitted player on right */
   .showreel-interactive-deck {
-    grid-template-columns: 300px 1fr;
+    grid-template-columns: 1fr 330px;
+    gap: 1.75rem;
     align-items: center;
+  }
+
+  .ai-tracks-switcher {
+    grid-template-columns: 1fr;
+    gap: 1rem;
   }
 
   /* Compact 3-Column Client Selector Bar on Tablets so videos stay visible right below! */
@@ -2041,13 +2364,17 @@ body {
     grid-template-columns: 1fr;
   }
 
-  .showreel-sequence-panel {
-    order: -1;
+  .showreel-player-card {
+    max-width: 310px;
+  }
+
+  .ai-health-showcase-card {
     padding: 1.25rem;
   }
 
-  .player-video-stage {
-    max-width: 260px;
+  .ai-health-dual-grid {
+    grid-template-columns: 1fr;
+    max-width: 330px;
   }
 
   /* Horizontal swipeable client tabs on phones so all 6 clients take only 1 thin row! */
