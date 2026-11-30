@@ -177,6 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initUnifiedProcessExplorer();
   initVideoLightbox();
   initCopyButtons();
+  initScrollAudioGuard();
 });
 
 // --------------------------------------------------------------------------
@@ -872,4 +873,79 @@ function initCopyButtons() {
       }).catch(() => {});
     });
   });
+}
+
+// --------------------------------------------------------------------------
+// 7. Auto-Stop Audio on Scroll & Single-Audio Mutual Exclusion Guard
+//    When a video with sound is playing and the user scrolls up or down past it
+//    (or opens/plays another video), automatically stop its audio so it never
+//    interferes with the next video!
+// --------------------------------------------------------------------------
+function initScrollAudioGuard() {
+  const showreelVideo = document.getElementById('showreel-main-video');
+  const modalVideo = document.getElementById('modal-video');
+  const allPageVideos = Array.from(document.querySelectorAll('main video'));
+
+  // 1. Whenever any video starts playing with sound (or when the lightbox video plays),
+  //    pause/mute any other video that is currently playing audio.
+  const silenceOtherAudioVideos = (activeVid) => {
+    allPageVideos.forEach((v) => {
+      if (v === activeVid) return;
+      if (v === showreelVideo) {
+        if (!v.paused) v.pause();
+      } else if (!v.muted) {
+        v.muted = true;
+      }
+    });
+  };
+
+  if (showreelVideo) {
+    showreelVideo.addEventListener('play', () => {
+      silenceOtherAudioVideos(showreelVideo);
+    });
+  }
+
+  if (modalVideo) {
+    modalVideo.addEventListener('play', () => {
+      // Opening/playing a video in the Lightbox immediately pauses the Showreel audio
+      if (showreelVideo && !showreelVideo.paused) {
+        showreelVideo.pause();
+      }
+      silenceOtherAudioVideos(modalVideo);
+    });
+  }
+
+  allPageVideos.forEach((vid) => {
+    vid.addEventListener('volumechange', () => {
+      if (!vid.muted && !vid.paused) {
+        silenceOtherAudioVideos(vid);
+      }
+    });
+  });
+
+  // 2. When scrolling up or down past a video that is playing audio (like the Showreel player
+  //    or any unmuted video), automatically pause/mute it as soon as it leaves the viewport!
+  if ('IntersectionObserver' in window) {
+    const audioScrollObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const vid = entry.target;
+          if (!entry.isIntersecting) {
+            if (vid === showreelVideo) {
+              if (!vid.paused) {
+                vid.pause();
+              }
+            } else if (!vid.muted) {
+              vid.muted = true;
+            }
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    allPageVideos.forEach((vid) => {
+      audioScrollObserver.observe(vid);
+    });
+  }
 }
