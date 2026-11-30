@@ -169,6 +169,7 @@ CLIENT_PROJECTS.forEach((proj, cIdx) => {
 });
 
 document.addEventListener('DOMContentLoaded', () => {
+  initFixedNavScrollSpy();
   initScrollableVideoArc();
   initShowreelChapterPlayer();
   initAiTransformShowcases();
@@ -177,6 +178,40 @@ document.addEventListener('DOMContentLoaded', () => {
   initVideoLightbox();
   initCopyButtons();
 });
+
+// --------------------------------------------------------------------------
+// 0. Fixed Always-Visible Top Navigation & Scroll-Spy Active Link Highlighting
+// --------------------------------------------------------------------------
+function initFixedNavScrollSpy() {
+  const navLinks = Array.from(document.querySelectorAll('.center-nav .nav-link'));
+  const sectionMap = [
+    { id: 'home', href: '#top' },
+    { id: 'showreel', href: '#showreel' },
+    { id: 'ai-showcase', href: '#ai-showcase' },
+    { id: 'work', href: '#work' },
+    { id: 'services', href: '#services' },
+    { id: 'process', href: '#process' }
+  ];
+
+  const updateActiveNav = () => {
+    const scrollPos = window.scrollY + 180;
+    let activeHref = '#top';
+
+    sectionMap.forEach((sec) => {
+      const el = document.getElementById(sec.id);
+      if (el && el.offsetTop <= scrollPos) {
+        activeHref = sec.href;
+      }
+    });
+
+    navLinks.forEach((link) => {
+      link.classList.toggle('active', link.getAttribute('href') === activeHref);
+    });
+  };
+
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
+  updateActiveNav();
+}
 
 // --------------------------------------------------------------------------
 // 1. Interactive 3D C-Curve Scrollable Video Arc
