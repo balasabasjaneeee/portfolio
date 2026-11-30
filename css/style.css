@@ -638,16 +638,19 @@ body {
 
 .showreel-interactive-deck {
   display: grid;
-  grid-template-columns: 1fr 370px;
-  gap: 2.25rem;
-  align-items: stretch;
+  grid-template-columns: 440px 415px;
+  justify-content: space-between;
+  max-width: 960px;
+  margin: 0 auto;
+  gap: 2.75rem;
+  align-items: center;
 }
 
 .showreel-options-column {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   gap: 1.35rem;
+  max-width: 440px;
 }
 
 .showreel-top-copy {
@@ -657,22 +660,18 @@ body {
 .showreel-sequence-panel {
   background: #FFFFFF;
   border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-lg);
-  padding: 1.65rem 1.85rem;
+  border-radius: 20px;
+  padding: 1.25rem 1.35rem;
   box-shadow: var(--shadow-card);
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
 }
 
 .sequence-header {
-  margin-bottom: 1.35rem;
+  margin-bottom: 0.9rem;
 }
 
 .sequence-kicker {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.65rem;
   font-weight: 600;
   color: var(--accent-rose);
   letter-spacing: 0.08em;
@@ -680,33 +679,34 @@ body {
 
 .sequence-header h3 {
   font-family: var(--font-serif);
-  font-size: 1.7rem;
+  font-size: 1.38rem;
   font-weight: 700;
   color: var(--text-espresso);
-  margin: 0.15rem 0 0.25rem;
+  margin: 0.1rem 0 0.15rem;
 }
 
 .sequence-header p {
-  font-size: 0.86rem;
+  font-size: 0.78rem;
   color: var(--text-mocha);
+  line-height: 1.45;
 }
 
 .sequence-list {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.45rem;
 }
 
 .sequence-row {
   display: grid;
-  grid-template-columns: 36px 1fr auto;
+  grid-template-columns: 30px 1fr auto;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.65rem;
   width: 100%;
-  padding: 0.95rem 1.15rem;
-  background: #FFFFFF;
+  padding: 0.7rem 0.95rem;
+  background: var(--bg-cream);
   border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-sm);
+  border-radius: 10px;
   text-align: left;
   font-family: var(--font-sans);
   cursor: pointer;
@@ -723,13 +723,13 @@ body {
   background: #F4DCE0;
   border-color: var(--accent-rose);
   color: var(--text-espresso);
-  transform: translateX(5px);
-  box-shadow: 0 10px 24px rgba(181, 86, 104, 0.14);
+  transform: translateX(4px);
+  box-shadow: 0 8px 18px rgba(181, 86, 104, 0.12);
 }
 
 .seq-time {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   font-weight: 700;
   color: var(--accent-rose);
 }
@@ -739,7 +739,7 @@ body {
 }
 
 .seq-content {
-  font-size: 0.92rem;
+  font-size: 0.84rem;
   font-weight: 700;
   color: var(--text-espresso);
 }
@@ -750,7 +750,7 @@ body {
 
 .seq-play-indicator {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   color: var(--text-taupe);
   white-space: nowrap;
 }
@@ -760,16 +760,15 @@ body {
   font-weight: 700;
 }
 
-/* Right Side: Fitted Soft Light Blush-Ivory Frame (Aligned Top-to-Bottom with Left Column!) */
+/* Right Side: Prominent Showreel Video Player Stage (Larger than Options Card!) */
 .showreel-stage-column {
   display: flex;
   justify-content: center;
-  align-items: stretch;
 }
 
 .showreel-player-card {
   width: 100%;
-  max-width: 370px;
+  max-width: 415px;
   background: #FFFFFF;
   border: 1.5px solid var(--border-rose);
   border-radius: 22px;
@@ -824,8 +823,7 @@ body {
 
 .player-video-stage {
   width: 100%;
-  height: 445px;
-  flex: 1;
+  height: 515px;
   border-radius: 14px;
   overflow: hidden;
   background: var(--bg-blush);
@@ -1339,9 +1337,9 @@ body {
 /* ==========================================================================
    03. SELECTED PROJECTS — Interactive Single-Viewport Studio
    ========================================================================== */
-/* 03. SELECTED PROJECTS: Full-Width 3-Part Horizontal Studio (No Giant White Box, Zero Wasted Side Space!) */
+/* 03. SELECTED PROJECTS: Exact Clean Design from Pic 1 (media_1796001781626_5bb66e05.jpg) */
 .section-projects {
-  padding: 4.5rem 0;
+  padding: 5rem 0;
   border-bottom: 1px solid var(--border-hairline);
 }
 
@@ -1350,8 +1348,9 @@ body {
   align-items: flex-end;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 1.25rem;
-  margin-bottom: 1.65rem;
+  gap: 1.5rem;
+  max-width: 1120px;
+  margin: 0 auto 2.25rem;
 }
 
 .project-nav-arrows {
@@ -1391,24 +1390,25 @@ body {
 
 .interactive-projects-studio {
   display: grid;
-  grid-template-columns: 295px 1fr;
-  gap: 1.5rem;
-  align-items: stretch;
+  grid-template-columns: 320px 1fr;
+  gap: 2rem;
+  align-items: start;
+  max-width: 1120px;
+  margin: 0 auto;
 }
 
 .client-index-list {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 0.55rem;
+  gap: 0.65rem;
 }
 
 .client-index-item {
   display: grid;
-  grid-template-columns: 26px 1fr auto;
+  grid-template-columns: 28px 1fr auto;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.78rem 0.95rem;
+  gap: 0.75rem;
+  padding: 0.9rem 1.15rem;
   background: #FFFFFF;
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
@@ -1428,7 +1428,7 @@ body {
   background: #F4DCE0;
   border-color: var(--accent-rose);
   color: var(--text-espresso);
-  transform: translateX(4px);
+  transform: translateX(5px);
   box-shadow: 0 12px 26px rgba(181, 86, 104, 0.14);
 }
 
@@ -1446,13 +1446,13 @@ body {
 .cli-text {
   display: flex;
   flex-direction: column;
-  gap: 0.08rem;
+  gap: 0.1rem;
   min-width: 0;
 }
 
 .cli-brand-big {
   font-family: var(--font-serif);
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   font-weight: 700;
   color: var(--text-espresso);
   line-height: 1.12;
@@ -1463,7 +1463,7 @@ body {
 }
 
 .cli-tagline-sm {
-  font-size: 0.69rem;
+  font-size: 0.72rem;
   font-weight: 500;
   color: var(--text-mocha);
   letter-spacing: 0.01em;
@@ -1484,42 +1484,39 @@ body {
   transform: translate(2px, -2px);
 }
 
-/* Polished Unified Stage Card: Structured Inset Client Panel on Left + Full-Width Cropped Preview Videos on Right! */
 .active-client-stage {
   background: #FFFFFF;
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-lg);
-  padding: 1.35rem 1.5rem;
+  padding: 1.85rem 2rem;
   box-shadow: var(--shadow-card);
   display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: 1.5rem;
-  align-items: stretch;
+  grid-template-columns: 215px 1fr;
+  gap: 1.75rem;
+  align-items: center;
 }
 
 .stage-meta-header {
-  background: var(--bg-cream);
-  border: 1px solid var(--border-rose);
-  border-radius: 16px;
-  padding: 1.35rem 1.35rem;
+  background: transparent;
+  border: none;
+  padding: 0;
   box-shadow: none;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 1rem;
+  gap: 0.55rem;
 }
 
 .stage-header-left {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.45rem;
 }
 
 .stage-meta-top {
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.55rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
 }
 
 .stage-client-pill {
@@ -1527,15 +1524,14 @@ body {
   font-size: 0.68rem;
   font-weight: 700;
   color: var(--accent-rose);
-  background: #F4DCE0;
-  border: 1px solid var(--border-rose);
-  padding: 0.22rem 0.65rem;
+  background: var(--bg-pill);
+  padding: 0.2rem 0.65rem;
   border-radius: var(--radius-pill);
 }
 
 .stage-role-pill {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   color: var(--text-taupe);
 }
 
@@ -1543,79 +1539,51 @@ body {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-  margin-top: 0.2rem;
+  margin-top: 0.15rem;
 }
 
 .stage-brand-big {
   font-family: var(--font-serif);
-  font-size: clamp(1.75rem, 2.3vw, 2.2rem);
+  font-size: clamp(1.8rem, 2.4vw, 2.25rem);
   font-weight: 700;
   color: var(--text-espresso);
-  line-height: 1.08;
+  line-height: 1.05;
 }
 
 .stage-tagline-sm {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.7rem;
+  font-weight: 600;
   letter-spacing: 0.06em;
   color: var(--accent-rose);
   text-transform: uppercase;
 }
 
 .stage-description {
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   color: var(--text-mocha);
-  line-height: 1.6;
-  margin-top: 0.35rem;
-}
-
-.stage-brief-footer {
-  display: flex;
-  flex-direction: column;
-  gap: 0.28rem;
-  padding-top: 0.95rem;
-  border-top: 1px solid var(--border-rose);
-}
-
-.stage-brief-tag {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: var(--accent-rose);
-}
-
-.stage-brief-hint {
-  font-size: 0.74rem;
-  color: var(--text-mocha);
-  line-height: 1.4;
+  line-height: 1.62;
+  margin-top: 0.4rem;
 }
 
 .stage-dual-videos {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1.25rem;
+  gap: 1.15rem;
   width: 100%;
-  max-width: none;
-  margin: 0;
 }
 
 .stage-reel-card {
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   gap: 0.5rem;
   min-width: 0;
-  background: transparent;
-  border: none;
-  padding: 0;
-  box-shadow: none;
 }
 
 .stage-reel-frame {
   position: relative;
-  height: 395px;
+  aspect-ratio: 9 / 16;
   width: 100%;
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -1634,7 +1602,6 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 18%;
   display: block;
 }
 
