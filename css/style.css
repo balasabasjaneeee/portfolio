@@ -1327,7 +1327,7 @@ body {
 /* ==========================================================================
    03. SELECTED PROJECTS — Interactive Single-Viewport Studio
    ========================================================================== */
-/* 03. SELECTED PROJECTS: Exact Clean Design from Pic 1 (media_1796001781626_5bb66e05.jpg) */
+/* 03. SELECTED PROJECTS: Full Container Width (Aligned with Section Header) + Larger Content & Videos! */
 .section-projects {
   padding: 5rem 0;
   border-bottom: 1px solid var(--border-hairline);
@@ -1339,8 +1339,8 @@ body {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1.5rem;
-  max-width: 1120px;
-  margin: 0 auto 2.25rem;
+  width: 100%;
+  margin: 0 0 2.25rem;
 }
 
 .project-nav-arrows {
@@ -1350,13 +1350,13 @@ body {
 }
 
 .proj-cycle-btn {
-  padding: 0.55rem 1.05rem;
+  padding: 0.6rem 1.15rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-hairline);
   background: #FFFFFF;
   color: var(--text-espresso);
   font-family: var(--font-sans);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.18s ease;
@@ -1370,35 +1370,36 @@ body {
 
 .proj-counter-pill {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--accent-rose);
-  padding: 0.45rem 0.85rem;
+  padding: 0.48rem 0.9rem;
   background: var(--bg-pill);
   border-radius: var(--radius-pill);
 }
 
 .interactive-projects-studio {
   display: grid;
-  grid-template-columns: 320px 1fr;
-  gap: 2rem;
-  align-items: start;
-  max-width: 1120px;
-  margin: 0 auto;
+  grid-template-columns: 350px 1fr;
+  gap: 2.25rem;
+  align-items: stretch;
+  width: 100%;
+  margin: 0;
 }
 
 .client-index-list {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 0.65rem;
 }
 
 .client-index-item {
   display: grid;
-  grid-template-columns: 28px 1fr auto;
+  grid-template-columns: 30px 1fr auto;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.9rem 1.15rem;
+  gap: 0.85rem;
+  padding: 1.05rem 1.25rem;
   background: #FFFFFF;
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
@@ -1424,7 +1425,7 @@ body {
 
 .cli-num {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--accent-rose);
 }
@@ -1436,13 +1437,13 @@ body {
 .cli-text {
   display: flex;
   flex-direction: column;
-  gap: 0.1rem;
+  gap: 0.12rem;
   min-width: 0;
 }
 
 .cli-brand-big {
   font-family: var(--font-serif);
-  font-size: 1.2rem;
+  font-size: 1.32rem;
   font-weight: 700;
   color: var(--text-espresso);
   line-height: 1.12;
@@ -1453,7 +1454,7 @@ body {
 }
 
 .cli-tagline-sm {
-  font-size: 0.72rem;
+  font-size: 0.76rem;
   font-weight: 500;
   color: var(--text-mocha);
   letter-spacing: 0.01em;
@@ -1464,7 +1465,7 @@ body {
 }
 
 .cli-arrow {
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   color: var(--text-taupe);
   transition: transform 0.2s ease;
 }
@@ -1478,11 +1479,11 @@ body {
   background: #FFFFFF;
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-lg);
-  padding: 1.85rem 2rem;
+  padding: 2rem 2.25rem;
   box-shadow: var(--shadow-card);
   display: grid;
-  grid-template-columns: 215px 1fr;
-  gap: 1.75rem;
+  grid-template-columns: 260px 1fr;
+  gap: 2rem;
   align-items: center;
 }
 
@@ -1493,48 +1494,48 @@ body {
   box-shadow: none;
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.65rem;
 }
 
 .stage-header-left {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.55rem;
 }
 
 .stage-meta-top {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.35rem;
+  gap: 0.4rem;
 }
 
 .stage-client-pill {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 700;
   color: var(--accent-rose);
   background: var(--bg-pill);
-  padding: 0.2rem 0.65rem;
+  padding: 0.24rem 0.72rem;
   border-radius: var(--radius-pill);
 }
 
 .stage-role-pill {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.74rem;
   color: var(--text-taupe);
 }
 
 .stage-title-inline {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
-  margin-top: 0.15rem;
+  gap: 0.25rem;
+  margin-top: 0.2rem;
 }
 
 .stage-brand-big {
   font-family: var(--font-serif);
-  font-size: clamp(1.8rem, 2.4vw, 2.25rem);
+  font-size: clamp(2rem, 2.6vw, 2.55rem);
   font-weight: 700;
   color: var(--text-espresso);
   line-height: 1.05;
@@ -1542,7 +1543,7 @@ body {
 
 .stage-tagline-sm {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   color: var(--accent-rose);
@@ -1550,16 +1551,16 @@ body {
 }
 
 .stage-description {
-  font-size: 0.85rem;
+  font-size: 0.92rem;
   color: var(--text-mocha);
-  line-height: 1.62;
-  margin-top: 0.4rem;
+  line-height: 1.65;
+  margin-top: 0.45rem;
 }
 
 .stage-dual-videos {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1.15rem;
+  gap: 1.35rem;
   width: 100%;
 }
 
@@ -1567,13 +1568,14 @@ body {
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.55rem;
   min-width: 0;
 }
 
 .stage-reel-frame {
   position: relative;
   aspect-ratio: 9 / 16;
+  max-height: 495px;
   width: 100%;
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -1592,6 +1594,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 18%;
   display: block;
 }
 
