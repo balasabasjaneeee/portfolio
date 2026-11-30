@@ -636,23 +636,34 @@ body {
   border-bottom: 1px solid var(--border-hairline);
 }
 
-.showreel-top-copy {
-  margin-bottom: 2.25rem;
-}
-
 .showreel-interactive-deck {
   display: grid;
   grid-template-columns: 1fr 370px;
-  gap: 2.5rem;
-  align-items: center;
+  gap: 2.25rem;
+  align-items: stretch;
+}
+
+.showreel-options-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.35rem;
+}
+
+.showreel-top-copy {
+  margin-bottom: 0;
 }
 
 .showreel-sequence-panel {
   background: #FFFFFF;
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-lg);
-  padding: 2rem;
+  padding: 1.65rem 1.85rem;
   box-shadow: var(--shadow-card);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .sequence-header {
@@ -749,15 +760,16 @@ body {
   font-weight: 700;
 }
 
-/* Right Side: Fitted Soft Light Blush-Ivory Frame (Zero Black, Zero Wasted White Box) */
+/* Right Side: Fitted Soft Light Blush-Ivory Frame (Aligned Top-to-Bottom with Left Column!) */
 .showreel-stage-column {
   display: flex;
   justify-content: center;
+  align-items: stretch;
 }
 
 .showreel-player-card {
   width: 100%;
-  max-width: 350px;
+  max-width: 370px;
   background: #FFFFFF;
   border: 1.5px solid var(--border-rose);
   border-radius: 22px;
@@ -765,6 +777,7 @@ body {
   box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 0.75rem;
 }
 
@@ -811,7 +824,8 @@ body {
 
 .player-video-stage {
   width: 100%;
-  aspect-ratio: 9 / 16;
+  height: 445px;
+  flex: 1;
   border-radius: 14px;
   overflow: hidden;
   background: var(--bg-blush);
@@ -821,7 +835,8 @@ body {
 .player-video-stage video {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center 20%;
   display: block;
 }
 
@@ -1051,25 +1066,29 @@ body {
   display: block;
 }
 
-/* Track 02 Panel: AI Health & Biological Visual Edits (Full Uncropped 9:16 Videos!) */
+/* Track 02 Panel: AI Health & Biological Visual Edits (Clean Cropped Preview, Full Height on Click!) */
 .ai-health-showcase-card {
   background: #FFFFFF;
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-lg);
-  padding: 1.75rem 2rem;
+  padding: 1.5rem 1.75rem;
   box-shadow: var(--shadow-card);
   display: grid;
-  grid-template-columns: 295px 1fr;
-  gap: 2rem;
-  align-items: center;
+  grid-template-columns: 300px 1fr;
+  gap: 1.65rem;
+  align-items: stretch;
 }
 
 .ai-health-header {
-  background: transparent;
-  border: none;
-  padding: 0;
+  background: var(--bg-cream);
+  border: 1px solid var(--border-rose);
+  border-radius: 16px;
+  padding: 1.5rem 1.4rem;
   margin-bottom: 0;
   box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .ai-health-title {
@@ -1090,10 +1109,10 @@ body {
 .ai-health-dual-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1.4rem;
+  gap: 1.35rem;
   width: 100%;
-  max-width: 620px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
 }
 
 .ai-health-video-card {
@@ -1105,7 +1124,7 @@ body {
 
 .ai-health-frame {
   position: relative;
-  aspect-ratio: 9 / 16;
+  height: 395px;
   width: 100%;
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -1124,7 +1143,8 @@ body {
 .ai-health-frame video {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center 18%;
   display: block;
 }
 
@@ -1165,15 +1185,16 @@ body {
 
 .ai-row-Grid {
   display: grid;
-  grid-template-columns: 165px 48px 1fr;
-  align-items: center;
-  gap: 1.25rem;
+  grid-template-columns: 185px 44px 1fr;
+  align-items: stretch;
+  gap: 1.15rem;
 }
 
 .ai-start-column,
 .ai-three-column {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 0.65rem;
   min-width: 0;
 }
@@ -1223,7 +1244,7 @@ body {
 .ai-media-frame {
   position: relative;
   width: 100%;
-  aspect-ratio: 9 / 16;
+  height: 320px;
   border-radius: var(--radius-md);
   overflow: hidden;
   background: var(--bg-blush);
@@ -1232,9 +1253,10 @@ body {
   transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
-/* Start Frame stays smaller via its column width (165px) while keeping full uncropped 9:16 height! */
+/* Start Frame matches the exact 320px height of the row while being narrower (185px) so the row aligns top-to-bottom! */
 .ai-media-frame.is-start-frame {
-  opacity: 0.95;
+  height: 320px;
+  opacity: 0.96;
 }
 
 .ai-playable-card {
@@ -1369,8 +1391,8 @@ body {
 
 .interactive-projects-studio {
   display: grid;
-  grid-template-columns: 270px 1fr;
-  gap: 1.4rem;
+  grid-template-columns: 295px 1fr;
+  gap: 1.5rem;
   align-items: stretch;
 }
 
@@ -1378,7 +1400,7 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.55rem;
 }
 
 .client-index-item {
@@ -1462,27 +1484,28 @@ body {
   transform: translate(2px, -2px);
 }
 
-/* Reverted Clean Earlier Stage Card: Client Details on Left + Full-Height Uncropped CUT 01 & CUT 02 on Right! */
+/* Polished Unified Stage Card: Structured Inset Client Panel on Left + Full-Width Cropped Preview Videos on Right! */
 .active-client-stage {
   background: #FFFFFF;
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-lg);
-  padding: 1.75rem 2rem;
+  padding: 1.35rem 1.5rem;
   box-shadow: var(--shadow-card);
   display: grid;
   grid-template-columns: 280px 1fr;
-  gap: 1.85rem;
-  align-items: center;
+  gap: 1.5rem;
+  align-items: stretch;
 }
 
 .stage-meta-header {
-  background: transparent;
-  border: none;
-  padding: 0;
+  background: var(--bg-cream);
+  border: 1px solid var(--border-rose);
+  border-radius: 16px;
+  padding: 1.35rem 1.35rem;
   box-shadow: none;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
   gap: 1rem;
 }
 
@@ -1573,14 +1596,15 @@ body {
   grid-template-columns: repeat(2, 1fr);
   gap: 1.25rem;
   width: 100%;
-  max-width: 590px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
 }
 
 .stage-reel-card {
   cursor: pointer;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 0.5rem;
   min-width: 0;
   background: transparent;
@@ -1591,7 +1615,7 @@ body {
 
 .stage-reel-frame {
   position: relative;
-  aspect-ratio: 9 / 16;
+  height: 395px;
   width: 100%;
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -1609,7 +1633,8 @@ body {
 .stage-reel-frame video {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center 18%;
   display: block;
 }
 
